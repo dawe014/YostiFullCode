@@ -1,6 +1,10 @@
 import React from "react";
 import { Form, Input, Button, message } from "antd";
-import { EnvironmentOutlined, PhoneOutlined, ClockCircleOutlined } from "@ant-design/icons";
+import {
+  EnvironmentOutlined,
+  PhoneOutlined,
+  ClockCircleOutlined,
+} from "@ant-design/icons";
 import { MapContainer, TileLayer, Marker } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -33,7 +37,10 @@ const redPinIcon = new L.DivIcon({
   iconAnchor: [25, 50],
 });
 
-const shanghaiOffice = { name: "Shanghai Office, China", position: [31.2304, 121.4737] };
+const shanghaiOffice = {
+  name: "Shanghai Office, China",
+  position: [31.2304, 121.4737],
+};
 
 const ContactSection: React.FC = () => {
   const [form] = Form.useForm();
@@ -48,7 +55,11 @@ const ContactSection: React.FC = () => {
     <section className="w-full bg-gray-50" id="contact">
       {/* Header Image */}
       <div className="w-full h-64 md:h-96 relative">
-        <img src={headerImg} alt="Contact Header" className="w-full h-full object-cover" />
+        <img
+          src={headerImg}
+          alt="Contact Header"
+          className="w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
           <h1 className="text-3xl md:text-5xl font-extrabold text-[#FFD700] text-center px-4">
             Get in Touch with Us
@@ -58,7 +69,9 @@ const ContactSection: React.FC = () => {
 
       {/* Section Heading */}
       <div className="text-center mt-12 mb-12">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-[#0F3952]">Contact Us</h2>
+        <h2 className="text-2xl md:text-3xl font-extrabold text-[#0F3952]">
+          Contact Us
+        </h2>
         <div className="w-20 h-1 bg-[#FFD700] mx-auto rounded-full mt-2"></div>
       </div>
 
@@ -69,7 +82,9 @@ const ContactSection: React.FC = () => {
           <div className="flex items-start gap-4">
             <EnvironmentOutlined className="text-3xl text-[#FFD700]" />
             <div>
-              <h4 className="font-semibold text-[#0F3952] text-lg">Our Office</h4>
+              <h4 className="font-semibold text-[#0F3952] text-lg">
+                Our Office
+              </h4>
               <p className="text-gray-700">Shanghai Office, China</p>
             </div>
           </div>
@@ -87,7 +102,9 @@ const ContactSection: React.FC = () => {
           <div className="flex items-start gap-4">
             <ClockCircleOutlined className="text-3xl text-[#FFD700]" />
             <div>
-              <h4 className="font-semibold text-[#0F3952] text-lg">Business Hours</h4>
+              <h4 className="font-semibold text-[#0F3952] text-lg">
+                Business Hours
+              </h4>
               <p className="text-gray-700">Mon - Fri: 9:00 AM - 6:00 PM</p>
               <p className="text-gray-700">Sat - Sun: Closed</p>
             </div>
@@ -96,7 +113,12 @@ const ContactSection: React.FC = () => {
 
         {/* Contact Form */}
         <div className="flex-1 bg-white p-6 md:p-8 rounded-2xl shadow-lg ml-12 lg:ml-16">
-          <Form form={form} layout="vertical" onFinish={onFinish} requiredMark="optional">
+          <Form
+            form={form}
+            layout="vertical"
+            onFinish={onFinish}
+            requiredMark="optional"
+          >
             <Form.Item
               name="name"
               label="Full Name"
@@ -154,7 +176,7 @@ const ContactSection: React.FC = () => {
       {/* Static Leaflet Map */}
       <div className="w-full">
         <MapContainer
-          center={shanghaiOffice.position}
+          center={shanghaiOffice.position as [number, number]}
           zoom={14}
           style={{ height: "310px", width: "100%" }}
           scrollWheelZoom={false}
@@ -166,7 +188,10 @@ const ContactSection: React.FC = () => {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           />
-          <Marker position={shanghaiOffice.position} icon={redPinIcon} />
+          <Marker
+            position={shanghaiOffice.position as [number, number]}
+            icon={redPinIcon}
+          />
         </MapContainer>
       </div>
     </section>

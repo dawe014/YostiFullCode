@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Card,
   Button,
@@ -72,7 +72,6 @@ export default function StudentDashboard() {
 
   return (
     <div className="p-6 space-y-6">
-
       {/* HEADER */}
       <div
         className="rounded-xl p-6 text-white"
@@ -90,7 +89,9 @@ export default function StudentDashboard() {
           </div>
 
           <div>
-            <Title level={3} style={{ color: "white", margin: 0 }}>Student Dashboard</Title>
+            <Title level={3} style={{ color: "white", margin: 0 }}>
+              Student Dashboard
+            </Title>
             <Text style={{ color: "#d9f0ff" }}>
               Manage training, requests & communication
             </Text>
@@ -131,7 +132,11 @@ export default function StudentDashboard() {
 
       {/* NOTIFICATIONS */}
       <Card
-        title={<span><BellOutlined /> Notifications</span>}
+        title={
+          <span>
+            <BellOutlined /> Notifications
+          </span>
+        }
         style={{ borderRadius: 12 }}
       >
         <List
@@ -149,7 +154,11 @@ export default function StudentDashboard() {
 
       {/* TRAINING MATERIALS */}
       <Card
-        title={<span><FileTextOutlined /> Training Materials</span>}
+        title={
+          <span>
+            <FileTextOutlined /> Training Materials
+          </span>
+        }
         style={{ borderRadius: 12 }}
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -166,7 +175,11 @@ export default function StudentDashboard() {
               }}
             >
               <div className="text-4xl mb-3" style={{ color: "#0F3952" }}>
-                {item.type === "Video" ? <PlayCircleOutlined /> : <FileTextOutlined />}
+                {item.type === "Video" ? (
+                  <PlayCircleOutlined />
+                ) : (
+                  <FileTextOutlined />
+                )}
               </div>
 
               <Title level={5}>{item.title}</Title>
@@ -190,7 +203,6 @@ export default function StudentDashboard() {
           src={activeVideo}
         />
       </Modal>
-
     </div>
   );
 }

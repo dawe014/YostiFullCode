@@ -15,10 +15,24 @@ const Navbar: React.FC = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  // Path mapping for navigation
+  const pathMap: Record<string, string> = {
+    home: "/",
+    about: "/about",
+    services: "/services",
+    "blog:news": "/blog/news",
+    "blog:insights": "/blog/insights",
+    "exports:coffee": "/exports/coffee",
+    "exports:spices": "/exports/spices",
+    "exports:oilseeds": "/exports/oilseeds",
+    testimonials: "/testimonials",
+    contact: "/contact",
+  };
+
   const menuItems: MenuProps["items"] = [
-    { label: "Home", key: "home", path: "/" },
-    { label: "About Us", key: "about", path: "/about" },
-    { label: "Services", key: "services", path: "/services" },
+    { label: "Home", key: "home" },
+    { label: "About Us", key: "about" },
+    { label: "Services", key: "services" },
     {
       label: (
         <span>
@@ -27,8 +41,11 @@ const Navbar: React.FC = () => {
       ),
       key: "blog",
       children: [
-        { label: "Company News", key: "blog:news", path: "/blog/news" },
-        { label: "Industry Insights", key: "blog:insights", path: "/blog/insights" },
+        { label: "Company News", key: "blog:news" },
+        {
+          label: "Industry Insights",
+          key: "blog:insights",
+        },
       ],
     },
     {
@@ -39,47 +56,31 @@ const Navbar: React.FC = () => {
       ),
       key: "exports",
       children: [
-        { label: "Coffee", key: "exports:coffee", path: "/exports/coffee" },
-        { label: "Spices", key: "exports:spices", path: "/exports/spices" },
-        { label: "Oil Seeds", key: "exports:oilseeds", path: "/exports/oilseeds" },
+        { label: "Coffee", key: "exports:coffee" },
+        { label: "Spices", key: "exports:spices" },
+        {
+          label: "Oil Seeds",
+          key: "exports:oilseeds",
+        },
       ],
     },
-    { label: "Testimonials", key: "testimonials", path: "/testimonials" },
-    { label: "Contact", key: "contact", path: "/contact" },
+    { label: "Testimonials", key: "testimonials" },
+    { label: "Contact", key: "contact" },
   ];
 
   const handleMenuClick: MenuProps["onClick"] = (info) => {
-    const clickedItem = menuItems.find((item) => item.key === info.key) as any;
-    if (clickedItem?.path) {
-      navigate(clickedItem.path);
+    const path = pathMap[info.key];
+    if (path) {
+      navigate(path);
       setDrawerVisible(false);
-    } else if (info.key.includes(":")) {
-      const [parentKey] = info.key.split(":");
-      const parent = menuItems.find((i) => i.key === parentKey) as any;
-      const child = parent?.children.find((c) => c.key === info.key);
-      if (child?.path) {
-        navigate(child.path);
-        setDrawerVisible(false);
-      }
     }
   };
 
-  // Custom CSS for dark blue underline
-  const menuItemStyle = {
-    color: "#0F3952",
-    fontSize: "1.125rem", // text-lg
-    borderBottom: "2px solid transparent",
-    transition: "border-bottom 0.3s",
-  };
-
-  const menuItemHover = {
-    borderBottom: "2px solid #0F3952",
-  };
-
   return (
-  <header className="navbar flex justify-between items-center px-3 bg-white border-b-2 border-transparent shadow-md sticky top-0 z-50" style={{ height: "100px" }}>
-
-      
+    <header
+      className="navbar flex justify-between items-center px-3 bg-white border-b-2 border-transparent shadow-md sticky top-0 z-50"
+      style={{ height: "100px" }}
+    >
       {/* Logo */}
       <div className="navbar-logo flex items-center space-x-2">
         <img src={yostiLogo} alt="Yosti Logo" className="h-12 w-auto" />
@@ -92,7 +93,11 @@ const Navbar: React.FC = () => {
       {/* Desktop Menu */}
       <div className="hidden md:flex items-center space-x-6">
         {loading ? (
-          <Skeleton.Input active size="default" style={{ width: 400, border: "none", boxShadow: "none" }} />
+          <Skeleton.Input
+            active
+            size="default"
+            style={{ width: 400, border: "none", boxShadow: "none" }}
+          />
         ) : (
           <Menu
             mode="horizontal"
@@ -104,18 +109,7 @@ const Navbar: React.FC = () => {
             overflowedIndicator={<MenuOutlined />}
             itemIcon={null}
             theme="light"
-          >
-            {menuItems.map((item) => (
-              <Menu.Item
-                key={item.key}
-                style={menuItemStyle}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLDivElement).style.borderBottom = "2px solid #0F3952")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLDivElement).style.borderBottom = "2px solid transparent")}
-              >
-                {item.label}
-              </Menu.Item>
-            ))}
-          </Menu>
+          />
         )}
 
         <a href="/login">
@@ -123,8 +117,12 @@ const Navbar: React.FC = () => {
             icon={<LoginOutlined />}
             type="text"
             style={{ color: "#0F3952", borderBottom: "2px solid transparent" }}
-            onMouseEnter={(e) => (e.currentTarget.style.borderBottom = "3px solid #0F3952")}
-            onMouseLeave={(e) => (e.currentTarget.style.borderBottom = "2px solid transparent")}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.borderBottom = "3px solid #0F3952")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.borderBottom = "2px solid transparent")
+            }
           >
             Login
           </Button>
@@ -133,7 +131,11 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu Button */}
       <div className="md:hidden">
-        <Button icon={<MenuOutlined className="text-[#0F3952]" />} type="text" onClick={() => setDrawerVisible(true)} />
+        <Button
+          icon={<MenuOutlined className="text-[#0F3952]" />}
+          type="text"
+          onClick={() => setDrawerVisible(true)}
+        />
       </div>
 
       {/* Drawer (Mobile Menu) */}
@@ -154,10 +156,19 @@ const Navbar: React.FC = () => {
         {loading ? (
           <Skeleton active paragraph={{ rows: 4 }} />
         ) : (
-          <Menu mode="inline" items={menuItems} onClick={handleMenuClick} selectedKeys={[]} />
+          <Menu
+            mode="inline"
+            items={menuItems}
+            onClick={handleMenuClick}
+            selectedKeys={[]}
+          />
         )}
 
-        <Button icon={<LoginOutlined />} type="text" className="mt-4 text-[#0F3952] text-lg">
+        <Button
+          icon={<LoginOutlined />}
+          type="text"
+          className="mt-4 text-[#0F3952] text-lg"
+        >
           Login
         </Button>
       </Drawer>

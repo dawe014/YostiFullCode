@@ -1,6 +1,17 @@
 // src/pages/superAdmin/Testimonials.tsx
-import React, { useState } from "react";
-import { Table, Button, Modal, Form, Input, Rate, Select, Space, Tag, message } from "antd";
+import { useState } from "react";
+import {
+  Table,
+  Button,
+  Modal,
+  Form,
+  Input,
+  Rate,
+  Select,
+  Space,
+  Tag,
+  message,
+} from "antd";
 import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 
 const { Option } = Select;
@@ -21,7 +32,8 @@ const initialTestimonials: Testimonial[] = [
     id: "T001",
     name: "Dawit G.",
     country: "Ethiopia",
-    review: "Yosti helped me source high-quality machinery at a much better price than I expected.",
+    review:
+      "Yosti helped me source high-quality machinery at a much better price than I expected.",
     rating: 5,
     videoUrl: "",
     approved: true,
@@ -30,7 +42,8 @@ const initialTestimonials: Testimonial[] = [
     id: "T002",
     name: "Samuel K.",
     country: "South Sudan",
-    review: "Thanks to Yosti’s business trip planning, I visited reliable suppliers and finalized deals quickly.",
+    review:
+      "Thanks to Yosti’s business trip planning, I visited reliable suppliers and finalized deals quickly.",
     rating: 5,
     videoUrl: "",
     approved: false,
@@ -38,7 +51,8 @@ const initialTestimonials: Testimonial[] = [
 ];
 
 export default function AllTestimonials() {
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(initialTestimonials);
+  const [testimonials, setTestimonials] =
+    useState<Testimonial[]>(initialTestimonials);
   const [modalOpen, setModalOpen] = useState(false);
   const [selected, setSelected] = useState<Testimonial | null>(null);
   const [form] = Form.useForm();
@@ -119,7 +133,9 @@ export default function AllTestimonials() {
       dataIndex: "approved",
       key: "approved",
       render: (approved: boolean) => (
-        <Tag color={approved ? "green" : "orange"}>{approved ? "Yes" : "No"}</Tag>
+        <Tag color={approved ? "green" : "orange"}>
+          {approved ? "Yes" : "No"}
+        </Tag>
       ),
     },
     {
@@ -127,8 +143,15 @@ export default function AllTestimonials() {
       key: "actions",
       render: (_: any, record: Testimonial) => (
         <Space>
-          <Button icon={<EditOutlined />} onClick={() => openEditModal(record)} />
-          <Button danger icon={<DeleteOutlined />} onClick={() => deleteTestimonial(record)} />
+          <Button
+            icon={<EditOutlined />}
+            onClick={() => openEditModal(record)}
+          />
+          <Button
+            danger
+            icon={<DeleteOutlined />}
+            onClick={() => deleteTestimonial(record)}
+          />
         </Space>
       ),
     },
@@ -136,9 +159,22 @@ export default function AllTestimonials() {
 
   return (
     <div style={{ padding: 24 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-        <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F3952" }}>Manage Testimonials</h2>
-        <Button type="primary" icon={<PlusOutlined />} onClick={openAddModal} style={{ background: "#0F3952" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: 16,
+        }}
+      >
+        <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F3952" }}>
+          Manage Testimonials
+        </h2>
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={openAddModal}
+          style={{ background: "#0F3952" }}
+        >
           Add Testimonial
         </Button>
       </div>
@@ -165,7 +201,11 @@ export default function AllTestimonials() {
             <Input placeholder="Enter full name" />
           </Form.Item>
 
-          <Form.Item name="country" label="Country" rules={[{ required: true }]}>
+          <Form.Item
+            name="country"
+            label="Country"
+            rules={[{ required: true }]}
+          >
             <Input placeholder="Enter country" />
           </Form.Item>
 

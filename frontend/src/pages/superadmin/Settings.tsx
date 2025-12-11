@@ -1,6 +1,16 @@
 // src/pages/superAdmin/Settings.tsx
-import React, { useState } from "react";
-import { Form, Input, Button, Switch, Card, Row, Col, Upload, message, Space } from "antd";
+import { useState } from "react";
+import {
+  Form,
+  Input,
+  Button,
+  Switch,
+  Card,
+  Row,
+  Col,
+  Upload,
+  message,
+} from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 
 export default function Settings() {
@@ -21,7 +31,14 @@ export default function Settings() {
 
   return (
     <div style={{ padding: 24, minHeight: "100vh" }}>
-      <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F3952", marginBottom: 24 }}>
+      <h2
+        style={{
+          fontSize: 22,
+          fontWeight: 700,
+          color: "#0F3952",
+          marginBottom: 24,
+        }}
+      >
         Superadmin Settings
       </h2>
 
@@ -43,7 +60,9 @@ export default function Settings() {
               <Form.Item
                 name="platformName"
                 label="Platform Name"
-                rules={[{ required: true, message: "Please enter platform name" }]}
+                rules={[
+                  { required: true, message: "Please enter platform name" },
+                ]}
               >
                 <Input placeholder="Enter platform name" />
               </Form.Item>
@@ -51,7 +70,13 @@ export default function Settings() {
               <Form.Item
                 name="adminEmail"
                 label="Admin Contact Email"
-                rules={[{ required: true, type: "email", message: "Enter a valid email" }]}
+                rules={[
+                  {
+                    required: true,
+                    type: "email",
+                    message: "Enter a valid email",
+                  },
+                ]}
               >
                 <Input placeholder="Enter admin email" />
               </Form.Item>
@@ -114,7 +139,11 @@ export default function Settings() {
                 <Input placeholder="Enter API key" />
               </Form.Item>
 
-              <Form.Item name="enableIntegration" label="Enable Third-party Integrations" valuePropName="checked">
+              <Form.Item
+                name="enableIntegration"
+                label="Enable Third-party Integrations"
+                valuePropName="checked"
+              >
                 <Switch />
               </Form.Item>
             </Card>
@@ -128,7 +157,11 @@ export default function Settings() {
               </Form.Item>
 
               <Form.Item label="System Logs">
-                <Input.TextArea rows={4} value="No critical logs yet" readOnly />
+                <Input.TextArea
+                  rows={4}
+                  value="No critical logs yet"
+                  readOnly
+                />
               </Form.Item>
             </Card>
           </Col>

@@ -1,5 +1,4 @@
 // src/pages/superAdmin/Dashboard.tsx
-import React from "react";
 import {
   UserOutlined,
   ShopOutlined,
@@ -37,7 +36,16 @@ export default function Dashboard() {
   const pieData = actions.map((a, index) => ({
     name: a.label,
     value: Math.floor(Math.random() * 40) + 5, // demo dynamic stats
-    color: ["#0284FF", "#FDBA21", "#FF4D4F", "#22C55E", "#8B5CF6", "#E11D48", "#0EA5E9", "#A855F7"][index],
+    color: [
+      "#0284FF",
+      "#FDBA21",
+      "#FF4D4F",
+      "#22C55E",
+      "#8B5CF6",
+      "#E11D48",
+      "#0EA5E9",
+      "#A855F7",
+    ][index],
   }));
 
   /** MONTHLY SHIPMENTS */
@@ -53,14 +61,28 @@ export default function Dashboard() {
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
       <h1 className="text-3xl font-bold mb-1">Super Admin Dashboard</h1>
-      <p className="text-gray-600 mb-8">System overview & administrative tools</p>
+      <p className="text-gray-600 mb-8">
+        System overview & administrative tools
+      </p>
 
       {/* STAT CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         <StatCard icon={<UserOutlined />} title="Total Buyers" value="1,248" />
-        <StatCard icon={<ShopOutlined />} title="Verified Suppliers" value="312" />
-        <StatCard icon={<TruckOutlined />} title="Active Shipments" value="89" />
-        <StatCard icon={<DollarOutlined />} title="Payments (This Month)" value="$72,450" />
+        <StatCard
+          icon={<ShopOutlined />}
+          title="Verified Suppliers"
+          value="312"
+        />
+        <StatCard
+          icon={<TruckOutlined />}
+          title="Active Shipments"
+          value="89"
+        />
+        <StatCard
+          icon={<DollarOutlined />}
+          title="Payments (This Month)"
+          value="$72,450"
+        />
       </div>
 
       {/* QUICK CONTROLS */}
@@ -79,19 +101,15 @@ export default function Dashboard() {
 
       {/* CHARTS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
         {/* PIE CHART */}
         <div className="bg-white shadow rounded-xl p-6">
-          <h2 className="text-lg font-semibold mb-4">Control Activity Summary</h2>
+          <h2 className="text-lg font-semibold mb-4">
+            Control Activity Summary
+          </h2>
           <ResponsiveContainer width="100%" height={320}>
             <PieChart>
               <Tooltip />
-              <Pie
-                data={pieData}
-                dataKey="value"
-                outerRadius={120}
-                label
-              >
+              <Pie data={pieData} dataKey="value" outerRadius={120} label>
                 {pieData.map((item, i) => (
                   <Cell key={i} fill={item.color} />
                 ))}
@@ -115,14 +133,21 @@ export default function Dashboard() {
             </BarChart>
           </ResponsiveContainer>
         </div>
-
       </div>
     </div>
   );
 }
 
 /* COMPONENT */
-function StatCard({ icon, title, value }) {
+function StatCard({
+  icon,
+  title,
+  value,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  value: string | number;
+}) {
   return (
     <div className="relative bg-white shadow rounded-xl p-6 flex items-center">
       <div className="absolute inset-y-0 left-0 w-2 bg-yellow-500 rounded-l-xl"></div>

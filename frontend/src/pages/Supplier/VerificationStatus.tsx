@@ -1,6 +1,15 @@
 // src/pages/supplier/OpenRequests.tsx
-import React, { useState } from "react";
-import { Table, Button, Drawer, Input, Upload, message, Modal, Form } from "antd";
+import { useState } from "react";
+import {
+  Table,
+  Button,
+  Drawer,
+  Input,
+  Upload,
+  message,
+  Modal,
+  Form,
+} from "antd";
 import { UploadOutlined, EyeOutlined, EditOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 
@@ -59,11 +68,16 @@ const initialVerifications: SupplierVerification[] = [
 
 export default function VerificationStatus() {
   const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers);
-  const [verifications, setVerifications] = useState<SupplierVerification[]>(initialVerifications);
+  const [verifications, setVerifications] =
+    useState<SupplierVerification[]>(initialVerifications);
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [viewModalVisible, setViewModalVisible] = useState(false);
-  const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(null);
-  const [editingSupplierId, setEditingSupplierId] = useState<string | null>(null);
+  const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(
+    null
+  );
+  const [editingSupplierId, setEditingSupplierId] = useState<string | null>(
+    null
+  );
   const [formData, setFormData] = useState<Partial<Supplier>>({
     name: "",
     contact_person: "",
@@ -80,11 +94,17 @@ export default function VerificationStatus() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validateEmail = (email: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const validatePhone = (phone: string) => /^\d{8,15}$/.test(phone);
 
   const handleSubmitRequest = () => {
-    if (!formData.name || !formData.contact_person || !formData.email || !formData.phone) {
+    if (
+      !formData.name ||
+      !formData.contact_person ||
+      !formData.email ||
+      !formData.phone
+    ) {
       message.error("Please fill in all required fields.");
       return;
     }
@@ -115,7 +135,9 @@ export default function VerificationStatus() {
       setEditingSupplierId(null);
     } else {
       // Add new supplier
-      const newSupplierId = `SUP-${(suppliers.length + 1).toString().padStart(3, "0")}`;
+      const newSupplierId = `SUP-${(suppliers.length + 1)
+        .toString()
+        .padStart(3, "0")}`;
       const newSupplier: Supplier = {
         supplier_id: newSupplierId,
         verified: false,
@@ -127,7 +149,9 @@ export default function VerificationStatus() {
       setSuppliers((prev) => [...prev, newSupplier]);
 
       const newVerification: SupplierVerification = {
-        verification_id: `V-${(verifications.length + 1).toString().padStart(3, "0")}`,
+        verification_id: `V-${(verifications.length + 1)
+          .toString()
+          .padStart(3, "0")}`,
         supplier_id: newSupplierId,
         requester_name: formData.contact_person || "",
         concerns,
@@ -172,7 +196,11 @@ export default function VerificationStatus() {
   };
 
   const columns = [
-    { title: "Verification ID", dataIndex: "verification_id", key: "verification_id" },
+    {
+      title: "Verification ID",
+      dataIndex: "verification_id",
+      key: "verification_id",
+    },
     { title: "Supplier ID", dataIndex: "supplier_id", key: "supplier_id" },
     { title: "Requester", dataIndex: "requester_name", key: "requester_name" },
     { title: "Concerns", dataIndex: "concerns", key: "concerns" },
@@ -181,20 +209,38 @@ export default function VerificationStatus() {
       dataIndex: "status",
       key: "status",
       render: (status: string) => {
-        const color = status === "Approved" ? "green" : status === "Rejected" ? "red" : "gold";
+        const color =
+          status === "Approved"
+            ? "green"
+            : status === "Rejected"
+            ? "red"
+            : "gold";
         return <span style={{ color }}>{status}</span>;
       },
     },
-    { title: "Created At", dataIndex: "created_at", key: "created_at", render: (d: string) => dayjs(d).format("YYYY-MM-DD") },
+    {
+      title: "Created At",
+      dataIndex: "created_at",
+      key: "created_at",
+      render: (d: string) => dayjs(d).format("YYYY-MM-DD"),
+    },
     {
       title: "Actions",
       key: "actions",
       render: (_: any, record: SupplierVerification) => (
         <div style={{ display: "flex", gap: 8 }}>
-          <Button icon={<EyeOutlined />} type="link" onClick={() => handleViewDetails(record.supplier_id)}>
+          <Button
+            icon={<EyeOutlined />}
+            type="link"
+            onClick={() => handleViewDetails(record.supplier_id)}
+          >
             View
           </Button>
-          <Button icon={<EditOutlined />} type="link" onClick={() => handleEdit(record.supplier_id)}>
+          <Button
+            icon={<EditOutlined />}
+            type="link"
+            onClick={() => handleEdit(record.supplier_id)}
+          >
             Edit
           </Button>
         </div>
@@ -204,11 +250,23 @@ export default function VerificationStatus() {
 
   return (
     <div className="p-6 min-h-screen">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, marginTop: 20 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 16,
+          marginTop: 20,
+        }}
+      >
         <h1 className="text-2xl font-semibold">Open Verification Requests</h1>
         <Button
           type="primary"
-          style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }}
+          style={{
+            backgroundColor: "#0F3952",
+            borderColor: "#0F3952",
+            color: "#fff",
+          }}
           onClick={() => {
             setEditingSupplierId(null);
             setFormData({
@@ -224,15 +282,23 @@ export default function VerificationStatus() {
             setDrawerVisible(true);
           }}
         >
-         Verification Request
+          Verification Request
         </Button>
       </div>
 
-      <Table dataSource={verifications} columns={columns} rowKey="verification_id" pagination={{ pageSize: 5 }} bordered />
+      <Table
+        dataSource={verifications}
+        columns={columns}
+        rowKey="verification_id"
+        pagination={{ pageSize: 5 }}
+        bordered
+      />
 
       {/* Drawer */}
       <Drawer
-        title={editingSupplierId ? "Edit Supplier" : "Submit Verification Request"}
+        title={
+          editingSupplierId ? "Edit Supplier" : "Submit Verification Request"
+        }
         placement="right"
         width={400}
         onClose={() => setDrawerVisible(false)}
@@ -241,38 +307,97 @@ export default function VerificationStatus() {
       >
         <Form layout="vertical">
           <Form.Item label="Company Name" required>
-            <Input placeholder="Company Name" value={formData.name} onChange={(e) => handleInputChange("name", e.target.value)} />
+            <Input
+              placeholder="Company Name"
+              value={formData.name}
+              onChange={(e) => handleInputChange("name", e.target.value)}
+            />
           </Form.Item>
           <Form.Item label="Contact Person" required>
-            <Input placeholder="Contact Person" value={formData.contact_person} onChange={(e) => handleInputChange("contact_person", e.target.value)} />
+            <Input
+              placeholder="Contact Person"
+              value={formData.contact_person}
+              onChange={(e) =>
+                handleInputChange("contact_person", e.target.value)
+              }
+            />
           </Form.Item>
           <Form.Item label="Phone" required>
-            <Input placeholder="Phone" value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} />
+            <Input
+              placeholder="Phone"
+              value={formData.phone}
+              onChange={(e) => handleInputChange("phone", e.target.value)}
+            />
           </Form.Item>
           <Form.Item label="Email" required>
-            <Input placeholder="Email" value={formData.email} onChange={(e) => handleInputChange("email", e.target.value)} />
+            <Input
+              placeholder="Email"
+              value={formData.email}
+              onChange={(e) => handleInputChange("email", e.target.value)}
+            />
           </Form.Item>
           <Form.Item label="Address">
-            <Input placeholder="Address" value={formData.address} onChange={(e) => handleInputChange("address", e.target.value)} />
+            <Input
+              placeholder="Address"
+              value={formData.address}
+              onChange={(e) => handleInputChange("address", e.target.value)}
+            />
           </Form.Item>
           <Form.Item label="City">
-            <Input placeholder="City" value={formData.location_city} onChange={(e) => handleInputChange("location_city", e.target.value)} />
+            <Input
+              placeholder="City"
+              value={formData.location_city}
+              onChange={(e) =>
+                handleInputChange("location_city", e.target.value)
+              }
+            />
           </Form.Item>
           <Form.Item label="Province">
-            <Input placeholder="Province" value={formData.location_province} onChange={(e) => handleInputChange("location_province", e.target.value)} />
+            <Input
+              placeholder="Province"
+              value={formData.location_province}
+              onChange={(e) =>
+                handleInputChange("location_province", e.target.value)
+              }
+            />
           </Form.Item>
           <Form.Item label="Concerns / Notes">
-            <Input.TextArea rows={3} value={concerns} onChange={(e) => setConcerns(e.target.value)} />
+            <Input.TextArea
+              rows={3}
+              value={concerns}
+              onChange={(e) => setConcerns(e.target.value)}
+            />
           </Form.Item>
           <Form.Item label="Company Logo">
-            <Upload beforeUpload={(file) => { setLogoFile(file); return false; }} maxCount={1} accept="image/*">
+            <Upload
+              beforeUpload={(file) => {
+                setLogoFile(file);
+                return false;
+              }}
+              maxCount={1}
+              accept="image/*"
+            >
               <Button icon={<UploadOutlined />}>Upload Company Logo</Button>
             </Upload>
-            {logoFile && <img src={URL.createObjectURL(logoFile)} alt="Logo Preview" style={{ width: "100%", marginTop: 12 }} />}
+            {logoFile && (
+              <img
+                src={URL.createObjectURL(logoFile)}
+                alt="Logo Preview"
+                style={{ width: "100%", marginTop: 12 }}
+              />
+            )}
           </Form.Item>
           <Form.Item>
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
-              <Button type="primary" style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }} onClick={handleSubmitRequest}>
+              <Button
+                type="primary"
+                style={{
+                  backgroundColor: "#0F3952",
+                  borderColor: "#0F3952",
+                  color: "#fff",
+                }}
+                onClick={handleSubmitRequest}
+              >
                 {editingSupplierId ? "Update" : "Submit"}
               </Button>
             </div>
@@ -281,19 +406,50 @@ export default function VerificationStatus() {
       </Drawer>
 
       {/* View Modal */}
-      <Modal title="Supplier Details" open={viewModalVisible} onCancel={() => setViewModalVisible(false)} footer={null}>
+      <Modal
+        title="Supplier Details"
+        open={viewModalVisible}
+        onCancel={() => setViewModalVisible(false)}
+        footer={null}
+      >
         {selectedSupplier && (
           <div>
-            {selectedSupplier.logo && <img src={selectedSupplier.logo} alt="Company Logo" style={{ width: "100%", marginBottom: 16 }} />}
-            <p><strong>Company Name:</strong> {selectedSupplier.name}</p>
-            <p><strong>Contact Person:</strong> {selectedSupplier.contact_person}</p>
-            <p><strong>Phone:</strong> {selectedSupplier.phone}</p>
-            <p><strong>Email:</strong> {selectedSupplier.email}</p>
-            <p><strong>Address:</strong> {selectedSupplier.address}</p>
-            <p><strong>City:</strong> {selectedSupplier.location_city}</p>
-            <p><strong>Province:</strong> {selectedSupplier.location_province}</p>
-            <p><strong>Verified:</strong> {selectedSupplier.verified ? "Yes" : "No"}</p>
-            <p><strong>Created At:</strong> {dayjs(selectedSupplier.created_at).format("YYYY-MM-DD")}</p>
+            {selectedSupplier.logo && (
+              <img
+                src={selectedSupplier.logo}
+                alt="Company Logo"
+                style={{ width: "100%", marginBottom: 16 }}
+              />
+            )}
+            <p>
+              <strong>Company Name:</strong> {selectedSupplier.name}
+            </p>
+            <p>
+              <strong>Contact Person:</strong> {selectedSupplier.contact_person}
+            </p>
+            <p>
+              <strong>Phone:</strong> {selectedSupplier.phone}
+            </p>
+            <p>
+              <strong>Email:</strong> {selectedSupplier.email}
+            </p>
+            <p>
+              <strong>Address:</strong> {selectedSupplier.address}
+            </p>
+            <p>
+              <strong>City:</strong> {selectedSupplier.location_city}
+            </p>
+            <p>
+              <strong>Province:</strong> {selectedSupplier.location_province}
+            </p>
+            <p>
+              <strong>Verified:</strong>{" "}
+              {selectedSupplier.verified ? "Yes" : "No"}
+            </p>
+            <p>
+              <strong>Created At:</strong>{" "}
+              {dayjs(selectedSupplier.created_at).format("YYYY-MM-DD")}
+            </p>
           </div>
         )}
       </Modal>

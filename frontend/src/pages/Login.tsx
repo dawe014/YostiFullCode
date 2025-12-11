@@ -1,12 +1,13 @@
 // src/pages/Login.tsx
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Form, Input, Button, message } from "antd";
 import { useNavigate } from "react-router-dom";
 import AuthLayout from "../components/BackgroundLayout";
 import { useAuthStore } from "../store/useAuthStore";
+import type { Role } from "../components/Sidebar";
 
 interface LoginProps {
-  setRole: (role: string) => void;
+  setRole: React.Dispatch<React.SetStateAction<Role | null>>;
 }
 
 // ⬇️ Strong Type for Form Values
@@ -68,7 +69,7 @@ const Login: React.FC<LoginProps> = ({ setRole }) => {
       // Get the updated role from the store after login
       const currentRole = useAuthStore.getState().role;
       if (currentRole) {
-        setRole(currentRole);
+        setRole(currentRole as Role);
         message.success(`Welcome back!`);
         navigateByRole(currentRole);
       }

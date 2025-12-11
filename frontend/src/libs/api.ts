@@ -1,6 +1,6 @@
 // src/libs/api.ts
 
-const API = import.meta.env.VITE_API_URL;
+const API = import.meta.env.VITE_API_URL || "https://api.yostitrading.com/api";
 
 // Helper: handle HTTP errors
 async function handleResponse(res: Response) {

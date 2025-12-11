@@ -1,5 +1,5 @@
 // src/pages/logistics/Coordination.tsx
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, Table, Tag, Spin } from "antd";
 
 interface Container {
@@ -16,8 +16,20 @@ const fetchContainerData = (): Promise<Container[]> =>
     setTimeout(
       () =>
         resolve([
-          { id: "CNT-001", shipmentId: "SHP-001", status: "Loaded", location: "Port Addis", estArrival: "2025-12-05" },
-          { id: "CNT-002", shipmentId: "SHP-002", status: "In Transit", location: "En route Djibouti", estArrival: "2025-12-07" },
+          {
+            id: "CNT-001",
+            shipmentId: "SHP-001",
+            status: "Loaded",
+            location: "Port Addis",
+            estArrival: "2025-12-05",
+          },
+          {
+            id: "CNT-002",
+            shipmentId: "SHP-002",
+            status: "In Transit",
+            location: "En route Djibouti",
+            estArrival: "2025-12-07",
+          },
         ]),
       1000
     )
@@ -42,7 +54,12 @@ export default function Coordination() {
       dataIndex: "status",
       key: "status",
       render: (status: string) => {
-        const color = status === "Loaded" ? "blue" : status === "In Transit" ? "orange" : "green";
+        const color =
+          status === "Loaded"
+            ? "blue"
+            : status === "In Transit"
+            ? "orange"
+            : "green";
         return <Tag color={color}>{status}</Tag>;
       },
     },
@@ -51,13 +68,20 @@ export default function Coordination() {
   ];
 
   return (
-    <div style={{ padding: 24, minHeight: "100vh", backgroundColor: "#f0f2f5" }}>
+    <div
+      style={{ padding: 24, minHeight: "100vh", backgroundColor: "#f0f2f5" }}
+    >
       <h1 style={{ marginBottom: 16 }}>Coordination with Yosti</h1>
       {loading ? (
         <Spin size="large" />
       ) : (
         <Card>
-          <Table dataSource={containers} columns={columns} rowKey="id" pagination={false} />
+          <Table
+            dataSource={containers}
+            columns={columns}
+            rowKey="id"
+            pagination={false}
+          />
         </Card>
       )}
     </div>

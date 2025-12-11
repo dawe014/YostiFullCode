@@ -1,17 +1,19 @@
 // src/service/api.service.ts
-import axios, { AxiosRequestConfig } from 'axios';
-import { ACCESS_TOKEN } from "@/constants/index";
+import axios, { type AxiosRequestConfig } from "axios";
 
+// Define ACCESS_TOKEN constant directly
+const ACCESS_TOKEN = "access_token";
+const API = import.meta.env.VITE_API_URL;
 const ApiService = (config?: AxiosRequestConfig) => {
   const instance = axios.create({
-    baseURL: "http://localhost:5000",
+    baseURL: API || "https://api.yostitrading.com/api",
     headers: {
-      'Content-Type': config?.headers?.['Content-Type'] ?? 'application/json',
+      "Content-Type": config?.headers?.["Content-Type"] ?? "application/json",
     },
   });
 
   instance.interceptors.request.use((config) => {
-    const accessToken = localStorage.getItem(ACCESS_TOKEN) || '';
+    const accessToken = localStorage.getItem(ACCESS_TOKEN) || "";
     if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
     return config;
   });
@@ -21,7 +23,7 @@ const ApiService = (config?: AxiosRequestConfig) => {
     async (error) => {
       if (error.response?.status === 401) {
         localStorage.clear();
-        window.location.href = '/';
+        window.location.href = "/";
       }
       return Promise.reject(error);
     }

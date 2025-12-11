@@ -9,12 +9,10 @@ import {
   Tag,
   Switch,
   Space,
-  Tooltip,
 } from "antd";
 import {
   EyeOutlined,
   EditOutlined,
-  DeleteOutlined,
   SaveOutlined,
   CloseOutlined,
   PlusOutlined,

@@ -1,9 +1,10 @@
 // src/api/api.ts
 import axios from "axios";
 
+const API = import.meta.env.VITE_API_URL;
 // Create an Axios instance
 const api = axios.create({
-  baseURL: "http://localhost:5000/api", // Backend API base URL
+  baseURL: API, // Backend API base URL
   headers: {
     "Content-Type": "application/json",
   },

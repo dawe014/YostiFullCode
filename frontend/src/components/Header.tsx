@@ -4,10 +4,11 @@ import { Button, Dropdown, Menu } from "antd";
 import { BellOutlined, UserOutlined, LogoutOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
+import type { Role } from "./Sidebar";
 
 interface HeaderProps {
   role: string;
-  setRole: (role: string | null) => void;
+  setRole: React.Dispatch<React.SetStateAction<Role | null>>;
 }
 
 const Header: React.FC<HeaderProps> = ({ role, setRole }) => {
