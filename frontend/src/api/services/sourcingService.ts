@@ -1,4 +1,3 @@
-// src/api/services/sourcingService.ts
 import api from "../api";
 
 // ==========================================
@@ -7,9 +6,26 @@ import api from "../api";
 
 export type SourcingStatus = "open" | "quoted" | "completed" | "cancelled";
 
+export type QuoteStatus = "pending" | "accepted" | "rejected";
+
+export interface Quote {
+  _id: string;
+  request: string;
+  quotedBy: string | any; // Admin user
+  price: number;
+  moq?: number;
+  leadTime?: string;
+  notes?: string;
+  status: QuoteStatus;
+  customerNote?: string;
+  rejectionReason?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface SourcingRequest {
   _id: string;
-  user: string; // User ID
+  user: string;
   productName: string;
   description: string;
   quantity: number;
@@ -20,10 +36,15 @@ export interface SourcingRequest {
   status: SourcingStatus;
   createdAt: string;
   updatedAt: string;
-  quotes?: Quote[]; // Populated virtual
+
+  // 🔥 SINGLE QUOTE (virtual)
+  quote?: Quote;
 }
 
-// Data required to create a new request
+// ------------------------------------------
+// Request Payloads
+// ------------------------------------------
+
 export interface CreateSourcingData {
   productName: string;
   description: string;
@@ -31,48 +52,29 @@ export interface CreateSourcingData {
   targetPrice?: number;
   supplierRegion?: string;
   sampleRequired?: boolean;
-  deadline?: string; // ISO Date string
+  deadline?: string;
 }
 
-// Data allowed for updates
 export interface UpdateSourcingData extends Partial<CreateSourcingData> {
   status?: SourcingStatus;
 }
 
-// ------------------------------------------
-// Quote Types (Inferred from context)
-// ------------------------------------------
-
-export type QuoteStatus = "pending" | "accepted" | "rejected";
-
-export interface Quote {
-  _id: string;
-  request: string; // Sourcing Request ID
-  supplier: string | any; // Supplier ID or populated object
+export interface CreateOrUpdateQuoteData {
   price: number;
-  deliveryDate?: string;
-  additionalInfo?: string;
-  status: QuoteStatus;
-  createdAt: string;
+  moq?: number;
+  leadTime?: string;
+  notes?: string;
 }
 
-export interface CreateQuoteData {
-  price: number;
-  deliveryDate?: string;
-  additionalInfo?: string;
-}
-
-export interface UpdateQuoteData extends Partial<CreateQuoteData> {}
-
 // ------------------------------------------
-// Response Wrappers
+// Response Wrapper
 // ------------------------------------------
 
-export interface SourcingResponse<T> {
+export interface ApiResponse<T> {
   success: boolean;
   count?: number;
   data: T;
-  pagination?: any; // If advancedResults adds pagination
+  pagination?: any;
   msg?: string;
 }
 
@@ -81,169 +83,84 @@ export interface SourcingResponse<T> {
 // ==========================================
 
 export const sourcingService = {
-  // ----------------------------------------------------------------
-  // BUYER / GENERAL ROUTES
-  // ----------------------------------------------------------------
+  // ------------------------------------------------
+  // BUYER / GENERAL
+  // ------------------------------------------------
 
-  /**
-   * Create a new sourcing request
-   * Access: Private (Individual/Business)
-   */
   createRequest: async (data: CreateSourcingData) => {
-    const response = await api.post<SourcingResponse<SourcingRequest>>(
-      "/sourcing",
-      data
-    );
-    return response.data;
+    const res = await api.post<ApiResponse<SourcingRequest>>("/sourcing", data);
+    return res.data;
   },
 
-  /**
-   * Get all sourcing requests (Admin only)
-   * Supports query params (e.g., "?status=open&sort=-createdAt")
-   */
-  getAllRequests: async (queryParams: string = "") => {
-    const response = await api.get<SourcingResponse<SourcingRequest[]>>(
+  getAllRequests: async (queryParams = "") => {
+    const res = await api.get<ApiResponse<SourcingRequest[]>>(
       `/sourcing${queryParams}`
     );
-    return response.data;
+    return res.data;
   },
 
-  /**
-   * Get requests for the logged-in user
-   * Access: Private
-   */
   getMyRequests: async () => {
-    const response = await api.get<SourcingResponse<SourcingRequest[]>>(
+    const res = await api.get<ApiResponse<SourcingRequest[]>>(
       "/sourcing/myrequests"
     );
-    console.log("Fetched my requests:", response.data);
-    return response.data;
+    return res.data;
   },
 
-  /**
-   * Get a single request by ID (includes populated quotes)
-   */
   getRequestById: async (id: string) => {
-    const response = await api.get<SourcingResponse<SourcingRequest>>(
-      `/sourcing/${id}`
-    );
-    return response.data;
+    const res = await api.get<ApiResponse<SourcingRequest>>(`/sourcing/${id}`);
+    return res.data;
   },
 
-  /**
-   * Update a sourcing request
-   */
   updateRequest: async (id: string, data: UpdateSourcingData) => {
-    const response = await api.put<SourcingResponse<SourcingRequest>>(
+    const res = await api.put<ApiResponse<SourcingRequest>>(
       `/sourcing/${id}`,
       data
     );
-    return response.data;
+    return res.data;
   },
 
-  /**
-   * Delete a sourcing request
-   */
   deleteRequest: async (id: string) => {
-    const response = await api.delete<SourcingResponse<{}>>(`/sourcing/${id}`);
-    return response.data;
+    const res = await api.delete<ApiResponse<{}>>(`/sourcing/${id}`);
+    return res.data;
   },
 
-  // ----------------------------------------------------------------
-  // SUPPLIER QUOTE ROUTES
-  // ----------------------------------------------------------------
+  // ------------------------------------------------
+  // ADMIN: CREATE / UPDATE QUOTE (ONE PER REQUEST)
+  // ------------------------------------------------
 
   /**
-   * Add a quote to a specific request
-   * Access: Supplier only
+   * Admin creates OR updates the quote for a request
    */
-  addQuote: async (requestId: string, data: CreateQuoteData) => {
-    const response = await api.post<SourcingResponse<Quote>>(
-      `/sourcing/${requestId}/quotes`,
-      data
-    );
-    return response.data;
-  },
-
-  /**
-   * Get all quotes for a specific request
-   */
-  getQuotesForRequest: async (requestId: string) => {
-    const response = await api.get<SourcingResponse<Quote[]>>(
-      `/sourcing/${requestId}/quotes`
-    );
-    return response.data;
-  },
-
-  /**
-   * Get a single quote
-   */
-  getQuoteById: async (requestId: string, quoteId: string) => {
-    const response = await api.get<SourcingResponse<Quote>>(
-      `/sourcing/${requestId}/quotes/${quoteId}`
-    );
-    return response.data;
-  },
-
-  /**
-   * Update a quote
-   * Access: Supplier only
-   */
-  updateQuote: async (
+  createOrUpdateQuote: async (
     requestId: string,
-    quoteId: string,
-    data: UpdateQuoteData
+    data: CreateOrUpdateQuoteData
   ) => {
-    const response = await api.put<SourcingResponse<Quote>>(
-      `/sourcing/${requestId}/quotes/${quoteId}`,
+    const res = await api.post<ApiResponse<Quote>>(
+      `/sourcing/${requestId}/quote`,
       data
     );
-    return response.data;
+    return res.data;
   },
 
-  /**
-   * Delete a quote
-   * Access: Supplier only
-   */
-  deleteQuote: async (requestId: string, quoteId: string) => {
-    const response = await api.delete<SourcingResponse<{}>>(
-      `/sourcing/${requestId}/quotes/${quoteId}`
-    );
-    return response.data;
-  },
-
-  // ----------------------------------------------------------------
-  // STATUS CHANGE (Unified)
-  // ----------------------------------------------------------------
+  // ------------------------------------------------
+  // BUYER: ACCEPT / REJECT QUOTE
+  // ------------------------------------------------
 
   /**
-   * Change quote status (e.g., accept/reject)
-   * Access: Customer (Buyer)
+   * Buyer accepts or rejects the quote
    */
   changeQuoteStatus: async (
     requestId: string,
-    quoteId: string,
-    status: QuoteStatus
+    status: QuoteStatus,
+    payload?: {
+      customerNote?: string;
+      rejectionReason?: string;
+    }
   ) => {
-    const response = await api.patch<SourcingResponse<Quote>>(
-      `/sourcing/${requestId}/quotes/${quoteId}/status`,
-      { status }
+    const res = await api.patch<ApiResponse<Quote>>(
+      `/sourcing/${requestId}/quote/status`,
+      { status, ...payload }
     );
-    return response.data;
-  },
-
-  // ----------------------------------------------------------------
-  // ADMIN ROUTES
-  // ----------------------------------------------------------------
-
-  /**
-   * Get all quotes in the system
-   * Access: Admin/SuperAdmin
-   */
-  getAllQuotesAdmin: async () => {
-    const response = await api.get<SourcingResponse<Quote[]>>(
-      "/sourcing/quotes/all"
-    );
-    return response.data;
+    return res.data;
   },
 };
