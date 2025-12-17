@@ -1,5 +1,5 @@
 // src/pages/superAdmin/SupportTickets.tsx
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Table,
   Tag,
@@ -79,8 +79,9 @@ export default function SupportTickets() {
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [viewDrawerOpen, setViewDrawerOpen] = useState(false);
   const [responseDrawerOpen, setResponseDrawerOpen] = useState(false);
-  const [selectedTicket, setSelectedTicket] =
-    useState<SupportTicket | null>(null);
+  const [selectedTicket, setSelectedTicket] = useState<SupportTicket | null>(
+    null
+  );
   const [form] = Form.useForm();
 
   useEffect(() => {
@@ -109,9 +110,7 @@ export default function SupportTickets() {
 
       setTickets((prev) =>
         prev.map((t) =>
-          t.support_id === selectedTicket.support_id
-            ? { ...t, ...values }
-            : t
+          t.support_id === selectedTicket.support_id ? { ...t, ...values } : t
         )
       );
 
@@ -153,11 +152,7 @@ export default function SupportTickets() {
       dataIndex: "status",
       render: (value: string) => {
         const color =
-          value === "open"
-            ? "red"
-            : value === "resolved"
-            ? "green"
-            : "default";
+          value === "open" ? "red" : value === "resolved" ? "green" : "default";
         return <Tag color={color}>{value.toUpperCase()}</Tag>;
       },
     },
@@ -202,7 +197,7 @@ export default function SupportTickets() {
           marginBottom: 24,
         }}
       >
-        Support 
+        Support
       </h2>
 
       <Table
@@ -224,27 +219,40 @@ export default function SupportTickets() {
       >
         {selectedTicket && (
           <Space direction="vertical" style={{ width: "100%" }}>
-            <p><strong>User:</strong> {selectedTicket.user_id}</p>
-            <p><strong>Order Ref:</strong> {selectedTicket.orderReference}</p>
-            <p><strong>Issue:</strong> {selectedTicket.issueType}</p>
-            <p><strong>Description:</strong> {selectedTicket.description}</p>
+            <p>
+              <strong>User:</strong> {selectedTicket.user_id}
+            </p>
+            <p>
+              <strong>Order Ref:</strong> {selectedTicket.orderReference}
+            </p>
+            <p>
+              <strong>Issue:</strong> {selectedTicket.issueType}
+            </p>
+            <p>
+              <strong>Description:</strong> {selectedTicket.description}
+            </p>
 
             {selectedTicket.photoVideoUrl && (
               <div>
                 <strong>Attachment:</strong>
                 <video width="100%" controls style={{ marginTop: 8 }}>
-                  <source
-                    src={selectedTicket.photoVideoUrl}
-                    type="video/mp4"
-                  />
+                  <source src={selectedTicket.photoVideoUrl} type="video/mp4" />
                 </video>
               </div>
             )}
 
-            <p><strong>Resolution:</strong> {selectedTicket.resolutionRequested}</p>
-            <p><strong>Urgency:</strong> {selectedTicket.urgency}</p>
-            <p><strong>Status:</strong> {selectedTicket.status}</p>
-            <p><strong>Admin Notes:</strong> {selectedTicket.adminNotes}</p>
+            <p>
+              <strong>Resolution:</strong> {selectedTicket.resolutionRequested}
+            </p>
+            <p>
+              <strong>Urgency:</strong> {selectedTicket.urgency}
+            </p>
+            <p>
+              <strong>Status:</strong> {selectedTicket.status}
+            </p>
+            <p>
+              <strong>Admin Notes:</strong> {selectedTicket.adminNotes}
+            </p>
           </Space>
         )}
       </Drawer>

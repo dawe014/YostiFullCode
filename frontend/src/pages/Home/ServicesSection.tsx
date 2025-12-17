@@ -59,7 +59,9 @@ const ServicesSection: React.FC = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = cardRefs.current.indexOf(entry.target as HTMLDivElement);
+            const index = cardRefs.current.indexOf(
+              entry.target as HTMLDivElement
+            );
             if (index !== -1) {
               setVisibleCards((prev) => {
                 const newVisible = [...prev];
@@ -92,10 +94,16 @@ const ServicesSection: React.FC = () => {
           {servicesData.map((service, index) => (
             <div
               key={index}
-              ref={(el) => (cardRefs.current[index] = el!)}
+              ref={(el) => {
+                cardRefs.current[index] = el!;
+              }}
               className={`relative bg-white rounded-2xl p-8 flex flex-col items-center
                 shadow-md transition-transform transition-opacity duration-700
-                ${visibleCards[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}
+                ${
+                  visibleCards[index]
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-10"
+                }
                 hover:-translate-y-2 hover:scale-105 hover:shadow-2xl`}
             >
               <div className="mb-5 flex justify-center items-center w-16 h-16 rounded-full bg-[#0F3952] text-white text-3xl shadow-lg transition-all duration-300">
@@ -106,7 +114,9 @@ const ServicesSection: React.FC = () => {
               <h3 className="text-xl md:text-2xl font-bold text-[#0F3952] mb-3">
                 {service.title}
               </h3>
-              <p className="text-[#0F3952] text-base mb-5 flex-grow">{service.desc}</p>
+              <p className="text-[#0F3952] text-base mb-5 flex-grow">
+                {service.desc}
+              </p>
               <a
                 href={service.link}
                 className="text-[#0F3952] font-semibold text-base inline-flex items-center justify-center"

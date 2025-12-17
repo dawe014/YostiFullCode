@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 import { HomeOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 import yostiLogo from "../assets/yostilogo.png";
@@ -8,7 +8,10 @@ interface AuthLayoutProps {
   showLeftPanel?: boolean; // optional prop to show/hide left panel
 }
 
-const AuthLayout: React.FC<AuthLayoutProps> = ({ children, showLeftPanel = true }) => {
+const AuthLayout: React.FC<AuthLayoutProps> = ({
+  children,
+  showLeftPanel = true,
+}) => {
   const navigate = useNavigate();
 
   return (
@@ -39,7 +42,9 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, showLeftPanel = true 
 
       {/* Right Panel - Form */}
       <div
-        className={`w-full ${showLeftPanel ? "md:w-8/12" : "w-full"} flex items-center justify-center p-6`}
+        className={`w-full ${
+          showLeftPanel ? "md:w-8/12" : "w-full"
+        } flex items-center justify-center p-6`}
       >
         <div className="w-full max-w-md">{children}</div>
       </div>

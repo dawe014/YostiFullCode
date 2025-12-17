@@ -1,7 +1,25 @@
 // src/pages/logistics/NewBooking.tsx
-import React, { useState } from "react";
-import { Button, Modal, Form, Input, Select, DatePicker, Upload, message, Table, Tag, Space, Popconfirm } from "antd";
-import { UploadOutlined, EditOutlined, DeleteOutlined, EyeOutlined } from "@ant-design/icons";
+import { useState } from "react";
+import {
+  Button,
+  Modal,
+  Form,
+  Input,
+  Select,
+  DatePicker,
+  Upload,
+  message,
+  Table,
+  Tag,
+  Space,
+  Popconfirm,
+} from "antd";
+import {
+  UploadOutlined,
+  EditOutlined,
+  DeleteOutlined,
+  EyeOutlined,
+} from "@ant-design/icons";
 import dayjs from "dayjs";
 
 const { Option } = Select;
@@ -16,8 +34,18 @@ interface Booking {
 }
 
 const initialBookings: Booking[] = [
-  { id: "SHP-001", customer: "ABC Trading", status: "Booked", estDelivery: "2025-12-05" },
-  { id: "SHP-002", customer: "Global Express", status: "In Transit", estDelivery: "2025-12-07" },
+  {
+    id: "SHP-001",
+    customer: "ABC Trading",
+    status: "Booked",
+    estDelivery: "2025-12-05",
+  },
+  {
+    id: "SHP-002",
+    customer: "Global Express",
+    status: "In Transit",
+    estDelivery: "2025-12-07",
+  },
 ];
 
 export default function NewBooking() {
@@ -47,7 +75,15 @@ export default function NewBooking() {
       setBookings((prev) =>
         prev.map((b) =>
           b.id === editingBooking.id
-            ? { ...b, customer: values.customer, estDelivery: dayjs(values.estimatedDelivery).format("YYYY-MM-DD"), shipmentType: values.shipmentType, docs: values.docs }
+            ? {
+                ...b,
+                customer: values.customer,
+                estDelivery: dayjs(values.estimatedDelivery).format(
+                  "YYYY-MM-DD"
+                ),
+                shipmentType: values.shipmentType,
+                docs: values.docs,
+              }
             : b
         )
       );
@@ -94,19 +130,34 @@ export default function NewBooking() {
         return <Tag color={color}>{status}</Tag>;
       },
     },
-    { title: "Estimated Delivery", dataIndex: "estDelivery", key: "estDelivery" },
+    {
+      title: "Estimated Delivery",
+      dataIndex: "estDelivery",
+      key: "estDelivery",
+    },
     {
       title: "Actions",
       key: "actions",
       render: (_: any, record: Booking) => (
         <Space>
-          <Button icon={<EyeOutlined />} size="small" onClick={() => openModal(record)}>
+          <Button
+            icon={<EyeOutlined />}
+            size="small"
+            onClick={() => openModal(record)}
+          >
             View
           </Button>
-          <Button icon={<EditOutlined />} size="small" onClick={() => openModal(record)}>
+          <Button
+            icon={<EditOutlined />}
+            size="small"
+            onClick={() => openModal(record)}
+          >
             Edit
           </Button>
-          <Popconfirm title="Are you sure to delete?" onConfirm={() => handleDelete(record.id)}>
+          <Popconfirm
+            title="Are you sure to delete?"
+            onConfirm={() => handleDelete(record.id)}
+          >
             <Button icon={<DeleteOutlined />} size="small" danger>
               Delete
             </Button>
@@ -117,10 +168,23 @@ export default function NewBooking() {
   ];
 
   return (
-    <div style={{ padding: 24, minHeight: "100vh", backgroundColor: "#f0f2f5" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+    <div
+      style={{ padding: 24, minHeight: "100vh", backgroundColor: "#f0f2f5" }}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 16,
+        }}
+      >
         <h1>Shipment Bookings</h1>
-        <Button type="primary" onClick={() => openModal()} style={{ backgroundColor: "#0F3952", borderColor: "#0F3952" }}>
+        <Button
+          type="primary"
+          onClick={() => openModal()}
+          style={{ backgroundColor: "#0F3952", borderColor: "#0F3952" }}
+        >
           Add New Booking
         </Button>
       </div>
@@ -153,7 +217,9 @@ export default function NewBooking() {
           <Form.Item
             name="estimatedDelivery"
             label="Estimated Delivery"
-            rules={[{ required: true, message: "Select estimated delivery date" }]}
+            rules={[
+              { required: true, message: "Select estimated delivery date" },
+            ]}
           >
             <DatePicker style={{ width: "100%" }} />
           </Form.Item>
@@ -172,11 +238,17 @@ export default function NewBooking() {
 
           <Form.Item name="docs" label="Upload Documents">
             <Upload beforeUpload={() => false} multiple>
-              <Button icon={<UploadOutlined />}>Upload bill/invoice/customs docs</Button>
+              <Button icon={<UploadOutlined />}>
+                Upload bill/invoice/customs docs
+              </Button>
             </Upload>
           </Form.Item>
 
-          <Button type="primary" htmlType="submit" style={{ marginTop: 8, backgroundColor: "#0F3952" }}>
+          <Button
+            type="primary"
+            htmlType="submit"
+            style={{ marginTop: 8, backgroundColor: "#0F3952" }}
+          >
             {editingBooking ? "Update Booking" : "Submit Booking"}
           </Button>
         </Form>

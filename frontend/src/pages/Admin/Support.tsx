@@ -1,6 +1,21 @@
 import React, { useState, useEffect } from "react";
-import { Table, Tag, Drawer, Form, Input, Select, Button, Space, message } from "antd";
-import { EyeOutlined, EditOutlined, CloseOutlined, SaveOutlined } from "@ant-design/icons";
+import {
+  Table,
+  Tag,
+  Drawer,
+  Form,
+  Input,
+  Select,
+  Button,
+  Space,
+  message,
+} from "antd";
+import {
+  EyeOutlined,
+  EditOutlined,
+  CloseOutlined,
+  SaveOutlined,
+} from "@ant-design/icons";
 
 const { Option } = Select;
 
@@ -26,7 +41,8 @@ const mockTickets: SupportTicket[] = [
     orderReference: "ORD1001",
     issueType: "defect",
     description: "Screen not working",
-    photoVideoUrl: "https://sample-videos.com/video123/mp4/240/big_buck_bunny_240p_1mb.mp4",
+    photoVideoUrl:
+      "https://sample-videos.com/video123/mp4/240/big_buck_bunny_240p_1mb.mp4",
     resolutionRequested: "replacement",
     urgency: "high",
     status: "open",
@@ -63,9 +79,14 @@ const SupportTable: React.FC = () => {
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [viewDrawerOpen, setViewDrawerOpen] = useState(false);
   const [editDrawerOpen, setEditDrawerOpen] = useState(false);
-  const [selectedTicket, setSelectedTicket] = useState<SupportTicket | null>(null);
+  const [selectedTicket, setSelectedTicket] = useState<SupportTicket | null>(
+    null
+  );
   const [form] = Form.useForm();
-  const [filters, setFilters] = useState({ status: "", urgency: "" });
+  const [filters] = useState<{ status: string; urgency: string }>({
+    status: "",
+    urgency: "",
+  });
 
   useEffect(() => {
     setTickets(mockTickets);
@@ -104,9 +125,7 @@ const SupportTable: React.FC = () => {
     }
   };
 
-  const handleFilterChange = (key: string, value: string) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
-  };
+  // Removed unused handleFilterChange
 
   const filteredTickets = tickets.filter((t) => {
     const statusMatch = filters.status ? t.status === filters.status : true;
@@ -117,12 +136,13 @@ const SupportTable: React.FC = () => {
   const columns = [
     { title: "Order Ref", dataIndex: "orderReference", key: "orderReference" },
     { title: "Issue Type", dataIndex: "issueType", key: "issueType" },
-    { 
-      title: "Status", 
-      dataIndex: "status", 
+    {
+      title: "Status",
+      dataIndex: "status",
       key: "status",
       render: (status: string) => {
-        const color = status === "open" ? "red" : status === "resolved" ? "green" : "gray";
+        const color =
+          status === "open" ? "red" : status === "resolved" ? "green" : "gray";
         return <Tag color={color}>{status.toUpperCase()}</Tag>;
       },
       filters: [
@@ -130,14 +150,20 @@ const SupportTable: React.FC = () => {
         { text: "Resolved", value: "resolved" },
         { text: "Closed", value: "closed" },
       ],
-      onFilter: (value: string, record: SupportTicket) => record.status === value
+      onFilter: (value: boolean | React.Key, record: SupportTicket) =>
+        record.status === value,
     },
     {
       title: "Urgency",
       dataIndex: "urgency",
       key: "urgency",
       render: (urgency: string) => {
-        const color = urgency === "high" ? "volcano" : urgency === "medium" ? "gold" : "green";
+        const color =
+          urgency === "high"
+            ? "volcano"
+            : urgency === "medium"
+            ? "gold"
+            : "green";
         return <Tag color={color}>{urgency?.toUpperCase()}</Tag>;
       },
       filters: [
@@ -145,27 +171,48 @@ const SupportTable: React.FC = () => {
         { text: "Medium", value: "medium" },
         { text: "Low", value: "low" },
       ],
-      onFilter: (value: string, record: SupportTicket) => record.urgency === value
+      onFilter: (value: boolean | React.Key, record: SupportTicket) =>
+        record.urgency === value,
     },
     {
       title: "Action",
       key: "action",
       render: (_: any, record: SupportTicket) => (
         <Space>
-          <Button type="link" icon={<EyeOutlined />} onClick={() => handleView(record)}>
+          <Button
+            type="link"
+            icon={<EyeOutlined />}
+            onClick={() => handleView(record)}
+          >
             View
           </Button>
-          <Button type="link" icon={<EditOutlined />} onClick={() => handleEdit(record)}>
+          <Button
+            type="link"
+            icon={<EditOutlined />}
+            onClick={() => handleEdit(record)}
+          >
             Edit
           </Button>
         </Space>
-      )
-    }
+      ),
+    },
   ];
 
   return (
-    <div style={{ padding: "32px 40px", fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }}>
-      <h2 style={{ color: "#0F3952", fontSize: 22, fontWeight: 700, marginBottom: 24 }}>
+    <div
+      style={{
+        padding: "32px 40px",
+        fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+      }}
+    >
+      <h2
+        style={{
+          color: "#0F3952",
+          fontSize: 22,
+          fontWeight: 700,
+          marginBottom: 24,
+        }}
+      >
         Support Tickets
       </h2>
 
@@ -179,17 +226,30 @@ const SupportTable: React.FC = () => {
 
       {/* View Drawer */}
       <Drawer
-        title={selectedTicket ? `Ticket #${selectedTicket.orderReference}` : "Ticket Details"}
+        title={
+          selectedTicket
+            ? `Ticket #${selectedTicket.orderReference}`
+            : "Ticket Details"
+        }
         width={450}
         open={viewDrawerOpen}
         onClose={() => setViewDrawerOpen(false)}
       >
         {selectedTicket && (
           <Space direction="vertical" style={{ width: "100%" }}>
-            <p><strong>User ID:</strong> {selectedTicket.user_id}</p>
-            <p><strong>Order Reference:</strong> {selectedTicket.orderReference}</p>
-            <p><strong>Issue Type:</strong> {selectedTicket.issueType}</p>
-            <p><strong>Description:</strong> {selectedTicket.description || "N/A"}</p>
+            <p>
+              <strong>User ID:</strong> {selectedTicket.user_id}
+            </p>
+            <p>
+              <strong>Order Reference:</strong> {selectedTicket.orderReference}
+            </p>
+            <p>
+              <strong>Issue Type:</strong> {selectedTicket.issueType}
+            </p>
+            <p>
+              <strong>Description:</strong>{" "}
+              {selectedTicket.description || "N/A"}
+            </p>
             {selectedTicket.photoVideoUrl && (
               <div>
                 <strong>Photo / Video:</strong>
@@ -199,25 +259,45 @@ const SupportTable: React.FC = () => {
                 </video>
               </div>
             )}
-            <p><strong>Resolution Requested:</strong> {selectedTicket.resolutionRequested || "N/A"}</p>
-            <p><strong>Urgency:</strong> {selectedTicket.urgency?.toUpperCase() || "N/A"}</p>
-            <p><strong>Status:</strong> {selectedTicket.status.toUpperCase()}</p>
-            <p><strong>Admin Notes:</strong> {selectedTicket.adminNotes || "N/A"}</p>
-            <p><strong>Created At:</strong> {selectedTicket.created_at || "N/A"}</p>
+            <p>
+              <strong>Resolution Requested:</strong>{" "}
+              {selectedTicket.resolutionRequested || "N/A"}
+            </p>
+            <p>
+              <strong>Urgency:</strong>{" "}
+              {selectedTicket.urgency?.toUpperCase() || "N/A"}
+            </p>
+            <p>
+              <strong>Status:</strong> {selectedTicket.status.toUpperCase()}
+            </p>
+            <p>
+              <strong>Admin Notes:</strong> {selectedTicket.adminNotes || "N/A"}
+            </p>
+            <p>
+              <strong>Created At:</strong> {selectedTicket.created_at || "N/A"}
+            </p>
           </Space>
         )}
       </Drawer>
 
       {/* Edit Drawer */}
       <Drawer
-        title={selectedTicket ? `Edit Ticket #${selectedTicket.orderReference}` : "Edit Ticket"}
+        title={
+          selectedTicket
+            ? `Edit Ticket #${selectedTicket.orderReference}`
+            : "Edit Ticket"
+        }
         width={450}
         open={editDrawerOpen}
         onClose={() => setEditDrawerOpen(false)}
       >
         {selectedTicket && (
           <Form form={form} layout="vertical">
-            <Form.Item name="status" label="Update Status" rules={[{ required: true }]}>
+            <Form.Item
+              name="status"
+              label="Update Status"
+              rules={[{ required: true }]}
+            >
               <Select placeholder="Select status">
                 <Option value="open">Open</Option>
                 <Option value="resolved">Resolved</Option>
@@ -229,11 +309,22 @@ const SupportTable: React.FC = () => {
               <Input.TextArea rows={4} placeholder="Add notes..." />
             </Form.Item>
 
-            <Space style={{ marginTop: 16, width: "100%", justifyContent: "flex-end" }}>
+            <Space
+              style={{
+                marginTop: 16,
+                width: "100%",
+                justifyContent: "flex-end",
+              }}
+            >
               <Button
                 icon={<CloseOutlined />}
                 onClick={() => setEditDrawerOpen(false)}
-                style={{ border: "1px solid #0F3952", color: "#0F3952", borderRadius: 6, fontWeight: 600 }}
+                style={{
+                  border: "1px solid #0F3952",
+                  color: "#0F3952",
+                  borderRadius: 6,
+                  fontWeight: 600,
+                }}
               >
                 Cancel
               </Button>
@@ -241,7 +332,12 @@ const SupportTable: React.FC = () => {
                 icon={<SaveOutlined />}
                 type="primary"
                 onClick={handleUpdate}
-                style={{ background: "#0F3952", border: "none", borderRadius: 6, fontWeight: 600 }}
+                style={{
+                  background: "#0F3952",
+                  border: "none",
+                  borderRadius: 6,
+                  fontWeight: 600,
+                }}
               >
                 Save
               </Button>

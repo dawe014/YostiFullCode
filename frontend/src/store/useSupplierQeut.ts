@@ -17,7 +17,10 @@ interface SourcingRequest {
 interface SupplierStore {
   sourcingRequests: SourcingRequest[];
 
-  submitQuote: (request_id: string, quote: { price: number; moq: number; lead_time: string; notes?: string }) => void;
+  submitQuote: (
+    request_id: string,
+    quote: { price: number; moq: number; lead_time: string; notes?: string }
+  ) => void;
 }
 
 export const useSupplierStore = create<SupplierStore>((set, get) => ({
@@ -48,7 +51,7 @@ export const useSupplierStore = create<SupplierStore>((set, get) => ({
     },
   ],
 
-  submitQuote: (request_id, quote) => {
+  submitQuote: (request_id, _quote) => {
     // Mock: mark request as quoted
     set({
       sourcingRequests: get().sourcingRequests.map((r) =>

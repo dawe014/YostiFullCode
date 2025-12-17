@@ -1,5 +1,5 @@
 // src/pages/supplier/MyQuotes.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Table, Button, Modal, Input, Space, message } from "antd";
 import { EyeOutlined, MessageOutlined, SendOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -13,7 +13,11 @@ interface SupplierQuote {
   lead_time: string;
   notes: string;
   created_at: string;
-  replies?: { sender: "supplier" | "buyer"; message: string; created_at: string }[];
+  replies?: {
+    sender: "supplier" | "buyer";
+    message: string;
+    created_at: string;
+  }[];
 }
 
 const initialQuotes: SupplierQuote[] = [
@@ -26,7 +30,13 @@ const initialQuotes: SupplierQuote[] = [
     lead_time: "15 days",
     notes: "Includes shipping to Ethiopia",
     created_at: "2025-10-02T12:00:00Z",
-    replies: [{ sender: "supplier", message: "Includes shipping to Ethiopia", created_at: "2025-10-02T12:00:00Z" }],
+    replies: [
+      {
+        sender: "supplier",
+        message: "Includes shipping to Ethiopia",
+        created_at: "2025-10-02T12:00:00Z",
+      },
+    ],
   },
   {
     quote_id: "Q-002",
@@ -37,7 +47,13 @@ const initialQuotes: SupplierQuote[] = [
     lead_time: "20 days",
     notes: "Samples available",
     created_at: "2025-10-03T08:30:00Z",
-    replies: [{ sender: "supplier", message: "Samples available", created_at: "2025-10-03T08:30:00Z" }],
+    replies: [
+      {
+        sender: "supplier",
+        message: "Samples available",
+        created_at: "2025-10-03T08:30:00Z",
+      },
+    ],
   },
 ];
 
@@ -45,10 +61,16 @@ export default function MyQuotes() {
   const [quotes, setQuotes] = useState<SupplierQuote[]>(initialQuotes);
   const [viewModalVisible, setViewModalVisible] = useState(false);
   const [chatModalVisible, setChatModalVisible] = useState(false);
-  const [selectedQuote, setSelectedQuote] = useState<SupplierQuote | null>(null);
+  const [selectedQuote, setSelectedQuote] = useState<SupplierQuote | null>(
+    null
+  );
   const [replyText, setReplyText] = useState("");
 
-  const buttonStyle = { backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#FFFFFF" };
+  const buttonStyle = {
+    backgroundColor: "#0F3952",
+    borderColor: "#0F3952",
+    color: "#FFFFFF",
+  };
 
   const handleSendReply = () => {
     if (!replyText.trim()) {
@@ -62,7 +84,11 @@ export default function MyQuotes() {
               ...q,
               replies: [
                 ...(q.replies || []),
-                { sender: "supplier", message: replyText, created_at: new Date().toISOString() },
+                {
+                  sender: "supplier" as const,
+                  message: replyText,
+                  created_at: new Date().toISOString(),
+                },
               ],
             }
           : q
@@ -131,18 +157,42 @@ export default function MyQuotes() {
         title="Quote Details"
         visible={viewModalVisible}
         onCancel={() => setViewModalVisible(false)}
-        footer={<Button style={buttonStyle} onClick={() => setViewModalVisible(false)}>Close</Button>}
+        footer={
+          <Button
+            style={buttonStyle}
+            onClick={() => setViewModalVisible(false)}
+          >
+            Close
+          </Button>
+        }
       >
         {selectedQuote && (
           <div className="space-y-2">
-            <p><strong>Quote ID:</strong> {selectedQuote.quote_id}</p>
-            <p><strong>Request ID:</strong> {selectedQuote.request_id}</p>
-            <p><strong>Buyer:</strong> {selectedQuote.buyer_name}</p>
-            <p><strong>Price:</strong> ${selectedQuote.price}</p>
-            <p><strong>MOQ:</strong> {selectedQuote.moq}</p>
-            <p><strong>Lead Time:</strong> {selectedQuote.lead_time}</p>
-            <p><strong>Notes:</strong> {selectedQuote.notes}</p>
-            <p><strong>Created At:</strong> {dayjs(selectedQuote.created_at).format("YYYY-MM-DD")}</p>
+            <p>
+              <strong>Quote ID:</strong> {selectedQuote.quote_id}
+            </p>
+            <p>
+              <strong>Request ID:</strong> {selectedQuote.request_id}
+            </p>
+            <p>
+              <strong>Buyer:</strong> {selectedQuote.buyer_name}
+            </p>
+            <p>
+              <strong>Price:</strong> ${selectedQuote.price}
+            </p>
+            <p>
+              <strong>MOQ:</strong> {selectedQuote.moq}
+            </p>
+            <p>
+              <strong>Lead Time:</strong> {selectedQuote.lead_time}
+            </p>
+            <p>
+              <strong>Notes:</strong> {selectedQuote.notes}
+            </p>
+            <p>
+              <strong>Created At:</strong>{" "}
+              {dayjs(selectedQuote.created_at).format("YYYY-MM-DD")}
+            </p>
           </div>
         )}
       </Modal>
@@ -162,7 +212,9 @@ export default function MyQuotes() {
                 <div
                   key={i}
                   className={`p-2 rounded-md break-words ${
-                    r.sender === "supplier" ? "self-end bg-blue-100 text-blue-900" : "self-start bg-gray-200 text-gray-800"
+                    r.sender === "supplier"
+                      ? "self-end bg-blue-100 text-blue-900"
+                      : "self-start bg-gray-200 text-gray-800"
                   }`}
                 >
                   <p className="text-sm">{r.message}</p>

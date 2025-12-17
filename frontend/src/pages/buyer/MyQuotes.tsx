@@ -1,5 +1,5 @@
 // src/pages/buyer/MyQuotes.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Table, Button, Drawer, Input, Space, message } from "antd";
 import { EyeOutlined, MessageOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -13,7 +13,11 @@ interface SupplierQuote {
   lead_time: string;
   notes: string; // supplier note
   created_at: string;
-  replies?: { sender: "buyer" | "supplier"; message: string; created_at: string }[];
+  replies?: {
+    sender: "buyer" | "supplier";
+    message: string;
+    created_at: string;
+  }[];
 }
 
 const initialQuotes: SupplierQuote[] = [
@@ -27,7 +31,11 @@ const initialQuotes: SupplierQuote[] = [
     notes: "Includes shipping to Ethiopia",
     created_at: "2025-10-02T12:00:00Z",
     replies: [
-      { sender: "supplier", message: "Includes shipping to Ethiopia", created_at: "2025-10-02T12:00:00Z" }
+      {
+        sender: "supplier",
+        message: "Includes shipping to Ethiopia",
+        created_at: "2025-10-02T12:00:00Z",
+      },
     ],
   },
   {
@@ -40,7 +48,11 @@ const initialQuotes: SupplierQuote[] = [
     notes: "Samples available",
     created_at: "2025-10-03T08:30:00Z",
     replies: [
-      { sender: "supplier", message: "Samples available", created_at: "2025-10-03T08:30:00Z" }
+      {
+        sender: "supplier",
+        message: "Samples available",
+        created_at: "2025-10-03T08:30:00Z",
+      },
     ],
   },
   {
@@ -53,7 +65,11 @@ const initialQuotes: SupplierQuote[] = [
     notes: "High quality Bluetooth speakers",
     created_at: "2025-10-06T10:15:00Z",
     replies: [
-      { sender: "supplier", message: "High quality Bluetooth speakers", created_at: "2025-10-06T10:15:00Z" }
+      {
+        sender: "supplier",
+        message: "High quality Bluetooth speakers",
+        created_at: "2025-10-06T10:15:00Z",
+      },
     ],
   },
 ];
@@ -62,7 +78,9 @@ export default function MyQuotes() {
   const [quotes, setQuotes] = useState<SupplierQuote[]>(initialQuotes);
   const [viewDrawer, setViewDrawer] = useState(false);
   const [chatDrawer, setChatDrawer] = useState(false);
-  const [selectedQuote, setSelectedQuote] = useState<SupplierQuote | null>(null);
+  const [selectedQuote, setSelectedQuote] = useState<SupplierQuote | null>(
+    null
+  );
   const [replyText, setReplyText] = useState("");
 
   const columns = [
@@ -136,7 +154,11 @@ export default function MyQuotes() {
               ...q,
               replies: [
                 ...(q.replies || []),
-                { sender: "buyer", message: replyText, created_at: new Date().toISOString() },
+                {
+                  sender: "buyer" as const,
+                  message: replyText,
+                  created_at: new Date().toISOString(),
+                },
               ],
             }
           : q
@@ -177,7 +199,9 @@ export default function MyQuotes() {
             <p>MOQ: {selectedQuote.moq}</p>
             <p>Lead Time: {selectedQuote.lead_time}</p>
             <p>Notes: {selectedQuote.notes}</p>
-            <p>Created At: {dayjs(selectedQuote.created_at).format("YYYY-MM-DD")}</p>
+            <p>
+              Created At: {dayjs(selectedQuote.created_at).format("YYYY-MM-DD")}
+            </p>
           </div>
         )}
       </Drawer>

@@ -2,7 +2,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { User, LoginData } from "../api/api";
-import { getCurrentUser, loginUser } from "../api/api";
+import { login, getMe } from "../api/services/authService";
 
 interface AuthState {
   token: string | null;
@@ -45,7 +45,7 @@ export const useAuthStore = create<AuthState>()(
       login: async (data: LoginData) => {
         set({ isLoading: true, error: null });
         try {
-          const response = await loginUser(data);
+          const response = await login(data);
 
           if (response.success && response.token) {
             // Store token in localStorage
@@ -67,7 +67,7 @@ export const useAuthStore = create<AuthState>()(
       fetchCurrentUser: async () => {
         set({ isLoading: true, error: null });
         try {
-          const response = await getCurrentUser();
+          const response = await getMe();
 
           if (response.success && response.data) {
             const user = response.data;

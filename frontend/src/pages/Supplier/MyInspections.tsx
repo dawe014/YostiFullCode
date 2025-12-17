@@ -1,7 +1,12 @@
 // src/pages/supplier/MyInspections.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Table, Button, Modal, Space, message, Tag, Input, Upload } from "antd";
-import { EyeOutlined, CheckOutlined, CloseOutlined, UploadOutlined } from "@ant-design/icons";
+import {
+  EyeOutlined,
+  CheckOutlined,
+  CloseOutlined,
+  UploadOutlined,
+} from "@ant-design/icons";
 import dayjs from "dayjs";
 
 interface InspectionRequest {
@@ -37,10 +42,12 @@ const initialRequests: InspectionRequest[] = [
 ];
 
 export default function MyInspections() {
-  const [requests, setRequests] = useState<InspectionRequest[]>(initialRequests);
+  const [requests, setRequests] =
+    useState<InspectionRequest[]>(initialRequests);
   const [viewModalVisible, setViewModalVisible] = useState(false);
   const [formModalVisible, setFormModalVisible] = useState(false);
-  const [selectedRequest, setSelectedRequest] = useState<InspectionRequest | null>(null);
+  const [selectedRequest, setSelectedRequest] =
+    useState<InspectionRequest | null>(null);
   const [remarks, setRemarks] = useState("");
   const [files, setFiles] = useState<any[]>([]);
 
@@ -69,7 +76,11 @@ export default function MyInspections() {
           r.request_id === selectedRequest.request_id
             ? {
                 ...r,
-                response: { remarks, files, created_at: new Date().toISOString() },
+                response: {
+                  remarks,
+                  files,
+                  created_at: new Date().toISOString(),
+                },
               }
             : r
         )
@@ -85,20 +96,33 @@ export default function MyInspections() {
     { title: "Request ID", dataIndex: "request_id", key: "request_id" },
     { title: "Supplier ID", dataIndex: "supplier_id", key: "supplier_id" },
     { title: "Product Type", dataIndex: "product_type", key: "product_type" },
-    { title: "Inspection Type", dataIndex: "inspection_type", key: "inspection_type" },
+    {
+      title: "Inspection Type",
+      dataIndex: "inspection_type",
+      key: "inspection_type",
+    },
     {
       title: "Date",
       dataIndex: "date",
       key: "date",
       render: (date: string) => dayjs(date).format("YYYY-MM-DD"),
     },
-    { title: "Media Required", dataIndex: "media_required", key: "media_required" },
+    {
+      title: "Media Required",
+      dataIndex: "media_required",
+      key: "media_required",
+    },
     {
       title: "Status",
       dataIndex: "status",
       key: "status",
       render: (status: string) => {
-        let color = status === "Accepted" ? "green" : status === "Rejected" ? "red" : "gold";
+        let color =
+          status === "Accepted"
+            ? "green"
+            : status === "Rejected"
+            ? "red"
+            : "gold";
         return <Tag color={color}>{status}</Tag>;
       },
     },
@@ -111,7 +135,11 @@ export default function MyInspections() {
             type="primary"
             icon={<EyeOutlined />}
             size="small"
-            style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }}
+            style={{
+              backgroundColor: "#0F3952",
+              borderColor: "#0F3952",
+              color: "#fff",
+            }}
             onClick={() => {
               setSelectedRequest(record);
               setViewModalVisible(true);
@@ -123,7 +151,11 @@ export default function MyInspections() {
                 type="primary"
                 icon={<CheckOutlined />}
                 size="small"
-                style={{ backgroundColor: "green", borderColor: "green", color: "#fff" }}
+                style={{
+                  backgroundColor: "green",
+                  borderColor: "green",
+                  color: "#fff",
+                }}
                 onClick={() => handleAccept(record.request_id)}
               >
                 Accepted
@@ -132,7 +164,11 @@ export default function MyInspections() {
                 type="primary"
                 icon={<CloseOutlined />}
                 size="small"
-                style={{ backgroundColor: "red", borderColor: "red", color: "#fff" }}
+                style={{
+                  backgroundColor: "red",
+                  borderColor: "red",
+                  color: "#fff",
+                }}
                 onClick={() => handleReject(record.request_id)}
               >
                 Rejected
@@ -143,7 +179,11 @@ export default function MyInspections() {
             <Button
               type="primary"
               size="small"
-              style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }}
+              style={{
+                backgroundColor: "#0F3952",
+                borderColor: "#0F3952",
+                color: "#fff",
+              }}
               onClick={() => {
                 setSelectedRequest(record);
                 setFormModalVisible(true);
@@ -177,7 +217,11 @@ export default function MyInspections() {
         footer={
           <Button
             size="small"
-            style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }}
+            style={{
+              backgroundColor: "#0F3952",
+              borderColor: "#0F3952",
+              color: "#fff",
+            }}
             onClick={() => setViewModalVisible(false)}
           >
             Close
@@ -186,28 +230,61 @@ export default function MyInspections() {
       >
         {selectedRequest && (
           <div className="space-y-2">
-            <p><strong>Request ID:</strong> {selectedRequest.request_id}</p>
-            <p><strong>Supplier ID:</strong> {selectedRequest.supplier_id}</p>
-            <p><strong>Product Type:</strong> {selectedRequest.product_type}</p>
-            <p><strong>Inspection Type:</strong> {selectedRequest.inspection_type}</p>
-            <p><strong>Date:</strong> {dayjs(selectedRequest.date).format("YYYY-MM-DD")}</p>
-            <p><strong>Photo/Video Required:</strong> {selectedRequest.media_required}</p>
-            <p><strong>Status:</strong> {selectedRequest.status}</p>
+            <p>
+              <strong>Request ID:</strong> {selectedRequest.request_id}
+            </p>
+            <p>
+              <strong>Supplier ID:</strong> {selectedRequest.supplier_id}
+            </p>
+            <p>
+              <strong>Product Type:</strong> {selectedRequest.product_type}
+            </p>
+            <p>
+              <strong>Inspection Type:</strong>{" "}
+              {selectedRequest.inspection_type}
+            </p>
+            <p>
+              <strong>Date:</strong>{" "}
+              {dayjs(selectedRequest.date).format("YYYY-MM-DD")}
+            </p>
+            <p>
+              <strong>Photo/Video Required:</strong>{" "}
+              {selectedRequest.media_required}
+            </p>
+            <p>
+              <strong>Status:</strong> {selectedRequest.status}
+            </p>
 
             {selectedRequest.response && (
               <div className="mt-2 p-2 border border-gray-200 rounded">
-                <p><strong>Remarks:</strong> {selectedRequest.response.remarks}</p>
-                {selectedRequest.response.files?.map((file: any, idx: number) => {
-                  const url = URL.createObjectURL(file);
-                  if (file.type.startsWith("image/")) {
-                    return <img key={idx} src={url} alt="inspection" className="w-full rounded mb-2" />;
-                  } else if (file.type.startsWith("video/")) {
-                    return (
-                      <video key={idx} src={url} controls className="w-full rounded mb-2" />
-                    );
+                <p>
+                  <strong>Remarks:</strong> {selectedRequest.response.remarks}
+                </p>
+                {selectedRequest.response.files?.map(
+                  (file: any, idx: number) => {
+                    const url = URL.createObjectURL(file);
+                    if (file.type.startsWith("image/")) {
+                      return (
+                        <img
+                          key={idx}
+                          src={url}
+                          alt="inspection"
+                          className="w-full rounded mb-2"
+                        />
+                      );
+                    } else if (file.type.startsWith("video/")) {
+                      return (
+                        <video
+                          key={idx}
+                          src={url}
+                          controls
+                          className="w-full rounded mb-2"
+                        />
+                      );
+                    }
+                    return null;
                   }
-                  return null;
-                })}
+                )}
               </div>
             )}
           </div>
@@ -233,16 +310,27 @@ export default function MyInspections() {
             setFiles((prev) => [...prev, file]);
             return false;
           }}
-          onRemove={(file) => setFiles((prev) => prev.filter((f) => f.uid !== file.uid))}
+          onRemove={(file) =>
+            setFiles((prev) => prev.filter((f) => f.uid !== file.uid))
+          }
         >
-          <Button icon={<UploadOutlined />} size="small" style={{ marginTop: 8 }}>
+          <Button
+            icon={<UploadOutlined />}
+            size="small"
+            style={{ marginTop: 8 }}
+          >
             Upload Photo/Video
           </Button>
         </Upload>
         <Button
           type="primary"
           block
-          style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff", marginTop: 10 }}
+          style={{
+            backgroundColor: "#0F3952",
+            borderColor: "#0F3952",
+            color: "#fff",
+            marginTop: 10,
+          }}
           onClick={handleSubmitResponse}
         >
           Submit

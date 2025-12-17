@@ -1,5 +1,5 @@
 // src/pages/buyer/MyPayments.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Table, Button, Drawer, Form, InputNumber, Select, Tag } from "antd";
 import dayjs from "dayjs";
 
@@ -62,7 +62,8 @@ export default function MyPayments() {
       title: "Amount",
       dataIndex: "amount",
       key: "amount",
-      render: (_: any, record: Payment) => `${record.currency} ${record.amount.toFixed(2)}`,
+      render: (_: any, record: Payment) =>
+        `${record.currency} ${record.amount.toFixed(2)}`,
     },
     {
       title: "Payment Method",
@@ -117,7 +118,7 @@ export default function MyPayments() {
         ? {
             ...p,
             payment_method: values.payment_method,
-            status: "completed",
+            status: "completed" as const,
           }
         : p
     );
@@ -177,7 +178,11 @@ export default function MyPayments() {
             <Button
               htmlType="submit"
               className="w-full"
-              style={{ backgroundColor: "#0f3952", color: "white", border: "none" }}
+              style={{
+                backgroundColor: "#0f3952",
+                color: "white",
+                border: "none",
+              }}
             >
               Pay Now
             </Button>

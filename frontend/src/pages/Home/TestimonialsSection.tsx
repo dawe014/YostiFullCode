@@ -48,17 +48,23 @@ const InfiniteTestimonials: React.FC = () => {
                 className="flex-shrink-0 w-80 bg-white rounded-xl shadow-lg p-6 text-[#0F3952] hover:scale-105 transition-transform"
               >
                 <div className="flex items-center mb-4">
-                  <Rate disabled defaultValue={t.rating} className="text-yellow-400" />
+                  <Rate
+                    disabled
+                    defaultValue={t.rating}
+                    className="text-yellow-400"
+                  />
                 </div>
                 <p className="text-sm mb-4">{`"${t.text}"`}</p>
-                <p className="font-semibold text-yellow-400">{t.name}, {t.country}</p>
+                <p className="font-semibold text-yellow-400">
+                  {t.name}, {t.country}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .animate-scroll {
           display: flex;
           gap: 2rem;

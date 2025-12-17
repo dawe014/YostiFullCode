@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Table,
   Tag,
@@ -19,7 +19,7 @@ import {
   Image,
   Timeline,
   // Comment,
-  Avatar
+  Avatar,
 } from "antd";
 import {
   EyeOutlined,
@@ -29,7 +29,7 @@ import {
   UserOutlined,
   CheckCircleOutlined,
   ClockCircleOutlined,
-  SolutionOutlined
+  SolutionOutlined,
 } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 
@@ -119,10 +119,14 @@ interface SupportDetail extends SupportRequest {
 }
 
 export default function Support() {
-  const [filter, setFilter] = useState<"ALL" | "OPEN" | "RESOLVED" | "CLOSED">("ALL");
+  const [filter, setFilter] = useState<"ALL" | "OPEN" | "RESOLVED" | "CLOSED">(
+    "ALL"
+  );
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [detailVisible, setDetailVisible] = useState(false);
-  const [selectedRequest, setSelectedRequest] = useState<SupportDetail | null>(null);
+  const [selectedRequest, setSelectedRequest] = useState<SupportDetail | null>(
+    null
+  );
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
   const [requests, setRequests] = useState<SupportRequest[]>([
@@ -132,13 +136,15 @@ export default function Support() {
       issue: "Damaged Product",
       order_reference: "ORD-12221",
       issue_type: "damage",
-      description: "The product arrived with visible damage on the packaging and the item itself has scratches.",
-      photo_video_url: "https://images.unsplash.com/photo-1587334941770-6fef452c31fc?w=400",
+      description:
+        "The product arrived with visible damage on the packaging and the item itself has scratches.",
+      photo_video_url:
+        "https://images.unsplash.com/photo-1587334941770-6fef452c31fc?w=400",
       resolution_requested: "replacement",
       urgency: "high",
       status: "OPEN",
       created_at: "2025-10-01",
-      updated_at: "2025-10-01"
+      updated_at: "2025-10-01",
     },
     {
       support_id: "SUP-002",
@@ -146,12 +152,13 @@ export default function Support() {
       issue: "Missing Items",
       order_reference: "ORD-99887",
       issue_type: "missing",
-      description: "Two items from my order are missing from the delivery package.",
+      description:
+        "Two items from my order are missing from the delivery package.",
       resolution_requested: "refund",
       urgency: "medium",
       status: "RESOLVED",
       created_at: "2025-10-10",
-      updated_at: "2025-10-12"
+      updated_at: "2025-10-12",
     },
     {
       support_id: "SUP-003",
@@ -159,13 +166,15 @@ export default function Support() {
       issue: "Wrong Product Sent",
       order_reference: "ORD-45321",
       issue_type: "defect",
-      description: "Received a different product than what I ordered. The model number doesn't match.",
-      photo_video_url: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400",
+      description:
+        "Received a different product than what I ordered. The model number doesn't match.",
+      photo_video_url:
+        "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400",
       resolution_requested: "replacement",
       urgency: "low",
       status: "CLOSED",
       created_at: "2025-09-28",
-      updated_at: "2025-10-05"
+      updated_at: "2025-10-05",
     },
   ]);
 
@@ -184,23 +193,25 @@ export default function Support() {
           time: "2025-10-01 14:30",
           action: "Request Created",
           description: "Support request submitted by customer",
-          user: "John Smith"
+          user: "John Smith",
         },
         {
           time: "2025-10-01 15:15",
           action: "Under Review",
           description: "Request assigned to support agent",
-          user: "Sarah Johnson"
-        }
+          user: "Sarah Johnson",
+        },
       ],
       comments: [
         {
           author: "Sarah Johnson",
-          avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40",
-          content: "I've reviewed the photos and can confirm the damage. I'll process your replacement immediately.",
-          datetime: "2025-10-01 15:20"
-        }
-      ]
+          avatar:
+            "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40",
+          content:
+            "I've reviewed the photos and can confirm the damage. I'll process your replacement immediately.",
+          datetime: "2025-10-01 15:20",
+        },
+      ],
     },
     "SUP-002": {
       ...requests[1],
@@ -215,29 +226,31 @@ export default function Support() {
           time: "2025-10-10 09:15",
           action: "Request Created",
           description: "Reported missing items from order",
-          user: "Emma Wilson"
+          user: "Emma Wilson",
         },
         {
           time: "2025-10-10 10:30",
           action: "Investigation Started",
           description: "Checking warehouse records and packaging",
-          user: "Mike Chen"
+          user: "Mike Chen",
         },
         {
           time: "2025-10-12 11:00",
           action: "Resolved",
           description: "Refund processed for missing items",
-          user: "Mike Chen"
-        }
+          user: "Mike Chen",
+        },
       ],
       comments: [
         {
           author: "Mike Chen",
-          avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40",
-          content: "I've verified the issue and processed a full refund for the missing items. The amount will reflect in your account within 3-5 business days.",
-          datetime: "2025-10-12 11:05"
-        }
-      ]
+          avatar:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40",
+          content:
+            "I've verified the issue and processed a full refund for the missing items. The amount will reflect in your account within 3-5 business days.",
+          datetime: "2025-10-12 11:05",
+        },
+      ],
     },
     "SUP-003": {
       ...requests[2],
@@ -252,44 +265,48 @@ export default function Support() {
           time: "2025-09-28 16:45",
           action: "Request Created",
           description: "Reported wrong product received",
-          user: "Robert Brown"
+          user: "Robert Brown",
         },
         {
           time: "2025-09-29 09:00",
           action: "Replacement Initiated",
           description: "Correct product shipped to customer",
-          user: "Lisa Wang"
+          user: "Lisa Wang",
         },
         {
           time: "2025-10-05 14:20",
           action: "Closed",
           description: "Customer confirmed receipt of correct product",
-          user: "Lisa Wang"
-        }
+          user: "Lisa Wang",
+        },
       ],
       comments: [
         {
           author: "Lisa Wang",
-          avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40",
-          content: "I've shipped the correct gaming mouse to you. You should receive it by Friday. Please use the prepaid return label to send back the incorrect item.",
-          datetime: "2025-09-29 09:15"
+          avatar:
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40",
+          content:
+            "I've shipped the correct gaming mouse to you. You should receive it by Friday. Please use the prepaid return label to send back the incorrect item.",
+          datetime: "2025-09-29 09:15",
         },
         {
           author: "Robert Brown",
-          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40",
-          content: "Received the correct mouse today. Everything works perfectly. Thank you for the quick resolution!",
-          datetime: "2025-10-05 14:15"
-        }
-      ]
-    }
+          avatar:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40",
+          content:
+            "Received the correct mouse today. Everything works perfectly. Thank you for the quick resolution!",
+          datetime: "2025-10-05 14:15",
+        },
+      ],
+    },
   };
 
-  const filteredRequests = filter === "ALL" 
-    ? requests 
-    : requests.filter((r) => r.status === filter);
+  const filteredRequests =
+    filter === "ALL" ? requests : requests.filter((r) => r.status === filter);
 
   const handleViewDetails = (record: SupportRequest) => {
-    const detail = detailedData[record.support_id] || createDefaultDetail(record);
+    const detail =
+      detailedData[record.support_id] || createDefaultDetail(record);
     setSelectedRequest(detail);
     setDetailVisible(true);
   };
@@ -306,27 +323,27 @@ export default function Support() {
           time: request.created_at,
           action: "Request Created",
           description: "Support request submitted",
-          user: "Customer"
-        }
+          user: "Customer",
+        },
       ],
-      comments: []
+      comments: [],
     };
   };
 
   const generateSupportId = () => {
     const nextId = requests.length + 1;
-    return `SUP-${nextId.toString().padStart(3, '0')}`;
+    return `SUP-${nextId.toString().padStart(3, "0")}`;
   };
 
   const handleSubmitRequest = async (values: any) => {
     setLoading(true);
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       const newRequest: SupportRequest = {
         support_id: generateSupportId(),
-        user_id: `USR-${(requests.length + 1).toString().padStart(3, '0')}`,
+        user_id: `USR-${(requests.length + 1).toString().padStart(3, "0")}`,
         issue: values.issue,
         order_reference: values.order_reference,
         issue_type: values.issue_type,
@@ -334,11 +351,11 @@ export default function Support() {
         resolution_requested: values.resolution_requested,
         urgency: values.urgency,
         status: "OPEN",
-        created_at: new Date().toISOString().split('T')[0],
-        updated_at: new Date().toISOString().split('T')[0]
+        created_at: new Date().toISOString().split("T")[0],
+        updated_at: new Date().toISOString().split("T")[0],
       };
 
-      setRequests(prev => [newRequest, ...prev]);
+      setRequests((prev) => [newRequest, ...prev]);
       message.success("Support request submitted successfully!");
       setDrawerVisible(false);
       form.resetFields();
@@ -351,12 +368,12 @@ export default function Support() {
 
   const uploadProps = {
     beforeUpload: (file: File) => {
-      const isImage = file.type.startsWith('image/');
-      const isVideo = file.type.startsWith('video/');
+      const isImage = file.type.startsWith("image/");
+      const isVideo = file.type.startsWith("video/");
       if (!isImage && !isVideo) {
-        message.error('You can only upload image or video files!');
+        message.error("You can only upload image or video files!");
       }
-      return (isImage || isVideo) || Upload.LIST_IGNORE;
+      return isImage || isVideo || Upload.LIST_IGNORE;
     },
     maxCount: 3,
   };
@@ -379,7 +396,9 @@ export default function Support() {
       key: "issue",
       render: (issue: string, record: SupportRequest) => (
         <div>
-          <div style={{ fontWeight: 500, marginBottom: 2, fontSize: "13px" }}>{issue}</div>
+          <div style={{ fontWeight: 500, marginBottom: 2, fontSize: "13px" }}>
+            {issue}
+          </div>
           <div style={{ fontSize: "11px", color: "#666" }}>
             <IssueTypeTag type={record.issue_type} />
           </div>
@@ -428,9 +447,9 @@ export default function Support() {
         <Button
           type="text"
           icon={<EyeOutlined />}
-          style={{ 
+          style={{
             color: brandBlue,
-            transition: "all 0.3s ease"
+            transition: "all 0.3s ease",
           }}
           className="view-detail-btn"
           onClick={() => handleViewDetails(record)}
@@ -476,12 +495,12 @@ export default function Support() {
             icon={<PlusOutlined />}
             size="large"
             className="primary-btn"
-            style={{ 
+            style={{
               backgroundColor: brandBlue,
               borderColor: brandBlue,
               borderRadius: 6,
               fontWeight: 600,
-              transition: "all 0.3s ease"
+              transition: "all 0.3s ease",
             }}
             onClick={() => setDrawerVisible(true)}
           >
@@ -505,7 +524,7 @@ export default function Support() {
                 color: filter === tab ? "#fff" : brandBlue,
                 borderRadius: 6,
                 fontWeight: 600,
-                transition: "all 0.3s ease"
+                transition: "all 0.3s ease",
               }}
             >
               {tab}
@@ -515,10 +534,10 @@ export default function Support() {
       </Card>
 
       {/* TABLE */}
-      <Card 
-        style={{ 
+      <Card
+        style={{
           borderRadius: 8,
-          boxShadow: "0 2px 8px rgba(0, 31, 84, 0.1)"
+          boxShadow: "0 2px 8px rgba(0, 31, 84, 0.1)",
         }}
       >
         <Table
@@ -528,7 +547,7 @@ export default function Support() {
           pagination={{
             pageSize: 10,
             showSizeChanger: true,
-            showTotal: (total, range) => 
+            showTotal: (total, range) =>
               `${range[0]}-${range[1]} of ${total} items`,
           }}
           scroll={{ x: 700 }}
@@ -552,7 +571,7 @@ export default function Support() {
         width={500}
         styles={{
           body: { paddingBottom: 80 },
-          header: { borderBottom: `1px solid ${brandLightBlue}` }
+          header: { borderBottom: `1px solid ${brandLightBlue}` },
         }}
       >
         <Form
@@ -566,7 +585,9 @@ export default function Support() {
               <Form.Item
                 name="order_reference"
                 label="Order Reference"
-                rules={[{ required: true, message: 'Please enter order reference' }]}
+                rules={[
+                  { required: true, message: "Please enter order reference" },
+                ]}
               >
                 <Input placeholder="e.g., ORD-12345" size="small" />
               </Form.Item>
@@ -575,7 +596,9 @@ export default function Support() {
               <Form.Item
                 name="issue_type"
                 label="Issue Type"
-                rules={[{ required: true, message: 'Please select issue type' }]}
+                rules={[
+                  { required: true, message: "Please select issue type" },
+                ]}
               >
                 <Select placeholder="Select issue type" size="small">
                   <Option value="defect">Defect</Option>
@@ -590,7 +613,7 @@ export default function Support() {
           <Form.Item
             name="issue"
             label="Issue Title"
-            rules={[{ required: true, message: 'Please enter issue title' }]}
+            rules={[{ required: true, message: "Please enter issue title" }]}
           >
             <Input placeholder="Brief description of the issue" size="small" />
           </Form.Item>
@@ -598,7 +621,12 @@ export default function Support() {
           <Form.Item
             name="description"
             label="Detailed Description"
-            rules={[{ required: true, message: 'Please provide detailed description' }]}
+            rules={[
+              {
+                required: true,
+                message: "Please provide detailed description",
+              },
+            ]}
           >
             <TextArea
               rows={3}
@@ -612,7 +640,9 @@ export default function Support() {
               <Form.Item
                 name="resolution_requested"
                 label="Resolution Requested"
-                rules={[{ required: true, message: 'Please select resolution' }]}
+                rules={[
+                  { required: true, message: "Please select resolution" },
+                ]}
               >
                 <Select placeholder="Select resolution" size="small">
                   <Option value="refund">Refund</Option>
@@ -625,7 +655,7 @@ export default function Support() {
               <Form.Item
                 name="urgency"
                 label="Urgency Level"
-                rules={[{ required: true, message: 'Please select urgency' }]}
+                rules={[{ required: true, message: "Please select urgency" }]}
               >
                 <Select placeholder="Select urgency" size="small">
                   <Option value="low">Low</Option>
@@ -642,7 +672,9 @@ export default function Support() {
             extra="Upload images or videos that show the issue"
           >
             <Upload {...uploadProps}>
-              <Button icon={<UploadOutlined />} size="small">Upload Files</Button>
+              <Button icon={<UploadOutlined />} size="small">
+                Upload Files
+              </Button>
             </Upload>
           </Form.Item>
 
@@ -659,10 +691,10 @@ export default function Support() {
                 loading={loading}
                 className="primary-btn"
                 size="small"
-                style={{ 
-                  backgroundColor: brandBlue, 
+                style={{
+                  backgroundColor: brandBlue,
                   borderColor: brandBlue,
-                  transition: "all 0.3s ease"
+                  transition: "all 0.3s ease",
                 }}
               >
                 Submit Request
@@ -688,22 +720,31 @@ export default function Support() {
         width={700}
         styles={{
           body: { padding: 0 },
-          header: { borderBottom: `1px solid ${brandLightBlue}` }
+          header: { borderBottom: `1px solid ${brandLightBlue}` },
         }}
       >
         {selectedRequest && (
           <div style={{ padding: 20 }}>
             {/* Header Section */}
-            <Card 
-              style={{ marginBottom: 16, borderLeft: `4px solid ${brandBlue}`, padding: 16 }}
+            <Card
+              style={{
+                marginBottom: 16,
+                borderLeft: `4px solid ${brandBlue}`,
+                padding: 16,
+              }}
               size="small"
             >
               <Row gutter={16} align="middle">
                 <Col flex="auto">
-                  <Title level={4} style={{ margin: 0, color: brandBlue, fontSize: 16 }}>
+                  <Title
+                    level={4}
+                    style={{ margin: 0, color: brandBlue, fontSize: 16 }}
+                  >
                     {selectedRequest.support_id}
                   </Title>
-                  <Text type="secondary" style={{ fontSize: 12 }}>{selectedRequest.issue}</Text>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    {selectedRequest.issue}
+                  </Text>
                 </Col>
                 <Col>
                   <StatusTag status={selectedRequest.status} />
@@ -712,7 +753,11 @@ export default function Support() {
             </Card>
 
             {/* Customer and Order Information */}
-            <Card title="Customer & Order Information" size="small" style={{ marginBottom: 16 }}>
+            <Card
+              title="Customer & Order Information"
+              size="small"
+              style={{ marginBottom: 16 }}
+            >
               <Descriptions column={1} size="small">
                 <Descriptions.Item label="Customer Name">
                   {selectedRequest.customer_name}
@@ -733,7 +778,11 @@ export default function Support() {
             </Card>
 
             {/* Issue Details */}
-            <Card title="Issue Details" size="small" style={{ marginBottom: 16 }}>
+            <Card
+              title="Issue Details"
+              size="small"
+              style={{ marginBottom: 16 }}
+            >
               <Row gutter={16}>
                 <Col span={12}>
                   <Descriptions column={1} size="small">
@@ -741,7 +790,10 @@ export default function Support() {
                       <IssueTypeTag type={selectedRequest.issue_type} />
                     </Descriptions.Item>
                     <Descriptions.Item label="Resolution">
-                      <Text strong style={{ textTransform: "capitalize", fontSize: 12 }}>
+                      <Text
+                        strong
+                        style={{ textTransform: "capitalize", fontSize: 12 }}
+                      >
                         {selectedRequest.resolution_requested}
                       </Text>
                     </Descriptions.Item>
@@ -758,18 +810,30 @@ export default function Support() {
                   </Descriptions>
                 </Col>
               </Row>
-              
+
               <Divider style={{ margin: "12px 0" }} />
-              
-              <Text strong style={{ fontSize: 12 }}>Description:</Text>
-              <div style={{ marginTop: 8, padding: 8, background: "#f5f5f5", borderRadius: 4, fontSize: 12 }}>
+
+              <Text strong style={{ fontSize: 12 }}>
+                Description:
+              </Text>
+              <div
+                style={{
+                  marginTop: 8,
+                  padding: 8,
+                  background: "#f5f5f5",
+                  borderRadius: 4,
+                  fontSize: 12,
+                }}
+              >
                 {selectedRequest.description}
               </div>
 
               {selectedRequest.photo_video_url && (
                 <>
                   <Divider style={{ margin: "12px 0" }} />
-                  <Text strong style={{ fontSize: 12 }}>Attachments:</Text>
+                  <Text strong style={{ fontSize: 12 }}>
+                    Attachments:
+                  </Text>
                   <div style={{ marginTop: 8 }}>
                     <Image
                       width={150}
@@ -784,16 +848,26 @@ export default function Support() {
 
             {/* Timeline */}
             <Card title="Timeline" size="small" style={{ marginBottom: 16 }}>
-              <Timeline size="small">
+              <Timeline>
                 {selectedRequest.timeline.map((event, index) => (
                   <Timeline.Item
                     key={index}
-                    dot={index === 0 ? <ClockCircleOutlined style={{ color: brandBlue }} /> : <CheckCircleOutlined style={{ color: "#52c41a" }} />}
+                    dot={
+                      index === 0 ? (
+                        <ClockCircleOutlined style={{ color: brandBlue }} />
+                      ) : (
+                        <CheckCircleOutlined style={{ color: "#52c41a" }} />
+                      )
+                    }
                     color={index === 0 ? brandBlue : "green"}
                   >
-                    <Text strong style={{ fontSize: 12 }}>{event.action}</Text>
+                    <Text strong style={{ fontSize: 12 }}>
+                      {event.action}
+                    </Text>
                     <br />
-                    <Text type="secondary" style={{ fontSize: 11 }}>{event.description}</Text>
+                    <Text type="secondary" style={{ fontSize: 11 }}>
+                      {event.description}
+                    </Text>
                     <br />
                     <Text type="secondary" style={{ fontSize: 10 }}>
                       {event.time} • By {event.user}
@@ -807,16 +881,45 @@ export default function Support() {
             <Card title="Comments & Updates" size="small">
               {selectedRequest.comments.length > 0 ? (
                 selectedRequest.comments.map((comment, index) => (
-                  <Comment
+                  <div
                     key={index}
-                    author={<Text style={{ fontSize: 12 }}>{comment.author}</Text>}
-                    avatar={<Avatar src={comment.avatar} icon={<UserOutlined />} size="small" />}
-                    content={<Text style={{ fontSize: 12 }}>{comment.content}</Text>}
-                    datetime={<Text style={{ fontSize: 11 }}>{comment.datetime}</Text>}
-                  />
+                    style={{
+                      marginBottom: 16,
+                      padding: 12,
+                      backgroundColor: "#f5f5f5",
+                      borderRadius: 8,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        marginBottom: 8,
+                      }}
+                    >
+                      <Avatar
+                        src={comment.avatar}
+                        icon={<UserOutlined />}
+                        size="small"
+                        style={{ marginRight: 8 }}
+                      />
+                      <Text strong style={{ fontSize: 12 }}>
+                        {comment.author}
+                      </Text>
+                      <Text
+                        type="secondary"
+                        style={{ fontSize: 11, marginLeft: "auto" }}
+                      >
+                        {comment.datetime}
+                      </Text>
+                    </div>
+                    <Text style={{ fontSize: 12 }}>{comment.content}</Text>
+                  </div>
                 ))
               ) : (
-                <Text type="secondary" style={{ fontSize: 12 }}>No comments yet.</Text>
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  No comments yet.
+                </Text>
               )}
             </Card>
           </div>

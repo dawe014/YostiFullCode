@@ -1,5 +1,4 @@
 // src/pages/supplier/Dashboard.tsx
-import React from "react";
 import { useSupplierStore } from "../../store/useSupplierStore";
 import {
   FileTextOutlined,
@@ -21,10 +20,22 @@ import {
 } from "recharts";
 
 const statsData = [
-  { key: "totalRFQs", title: "Total RFQs Received", icon: <FileTextOutlined /> },
+  {
+    key: "totalRFQs",
+    title: "Total RFQs Received",
+    icon: <FileTextOutlined />,
+  },
   { key: "pendingQuotes", title: "Pending Quotes", icon: <EditOutlined /> },
-  { key: "activeOrders", title: "Active Orders", icon: <ShoppingCartOutlined /> },
-  { key: "inspectionRequests", title: "Inspection Requests Pending", icon: <SearchOutlined /> },
+  {
+    key: "activeOrders",
+    title: "Active Orders",
+    icon: <ShoppingCartOutlined />,
+  },
+  {
+    key: "inspectionRequests",
+    title: "Inspection Requests Pending",
+    icon: <SearchOutlined />,
+  },
 ];
 
 const COLORS = ["#0088FE", "#FFBB28", "#FF4C4C"];
@@ -58,8 +69,12 @@ export default function DashboardSupplier() {
             className="flex flex-col items-center justify-center p-4 bg-white rounded-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition cursor-pointer"
           >
             <div className="text-3xl text-gray-700 mb-2">{stat.icon}</div>
-            <div className="text-sm font-medium text-gray-500">{stat.title}</div>
-            <div className="text-2xl font-bold text-gray-800 mt-1">{statsMap[stat.key]}</div>
+            <div className="text-sm font-medium text-gray-500">
+              {stat.title}
+            </div>
+            <div className="text-2xl font-bold text-gray-800 mt-1">
+              {statsMap[stat.key]}
+            </div>
           </div>
         ))}
       </div>
@@ -72,7 +87,7 @@ export default function DashboardSupplier() {
           <ResponsiveContainer width="100%" height={250}>
             <PieChart>
               <Pie
-                data={pieData}
+                data={pieData as any}
                 dataKey="value"
                 nameKey="name"
                 cx="50%"
@@ -81,8 +96,11 @@ export default function DashboardSupplier() {
                 fill="#8884d8"
                 label
               >
-                {pieData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                {pieData.map((_entry, index) => (
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                  />
                 ))}
               </Pie>
               <Tooltip />

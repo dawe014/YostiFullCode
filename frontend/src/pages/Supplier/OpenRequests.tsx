@@ -1,6 +1,15 @@
 // src/pages/supplier/OpenRequests.tsx
-import React, { useState } from "react";
-import { Table, Button, Drawer, Input, Upload, message, Modal, Form } from "antd";
+import { useState } from "react";
+import {
+  Table,
+  Button,
+  Drawer,
+  Input,
+  Upload,
+  message,
+  Modal,
+  Form,
+} from "antd";
 import { UploadOutlined, EyeOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 
@@ -59,10 +68,13 @@ const initialVerifications: SupplierVerification[] = [
 
 export default function OpenRequests() {
   const [suppliers, setSuppliers] = useState<Supplier[]>(initialSuppliers);
-  const [verifications, setVerifications] = useState<SupplierVerification[]>(initialVerifications);
+  const [verifications, setVerifications] =
+    useState<SupplierVerification[]>(initialVerifications);
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [viewModalVisible, setViewModalVisible] = useState(false);
-  const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(null);
+  const [selectedSupplier, setSelectedSupplier] = useState<Supplier | null>(
+    null
+  );
   const [formData, setFormData] = useState<Partial<Supplier>>({
     name: "",
     contact_person: "",
@@ -79,11 +91,17 @@ export default function OpenRequests() {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const validateEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validateEmail = (email: string) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const validatePhone = (phone: string) => /^\d{8,15}$/.test(phone); // 8-15 digits
 
   const handleSubmitRequest = () => {
-    if (!formData.name || !formData.contact_person || !formData.email || !formData.phone) {
+    if (
+      !formData.name ||
+      !formData.contact_person ||
+      !formData.email ||
+      !formData.phone
+    ) {
       message.error("Please fill in all required fields.");
       return;
     }
@@ -96,7 +114,9 @@ export default function OpenRequests() {
       return;
     }
 
-    const newSupplierId = `SUP-${(suppliers.length + 1).toString().padStart(3, "0")}`;
+    const newSupplierId = `SUP-${(suppliers.length + 1)
+      .toString()
+      .padStart(3, "0")}`;
     const newSupplier: Supplier = {
       supplier_id: newSupplierId,
       verified: false,
@@ -109,7 +129,9 @@ export default function OpenRequests() {
     setSuppliers((prev) => [...prev, newSupplier]);
 
     const newVerification: SupplierVerification = {
-      verification_id: `V-${(verifications.length + 1).toString().padStart(3, "0")}`,
+      verification_id: `V-${(verifications.length + 1)
+        .toString()
+        .padStart(3, "0")}`,
       supplier_id: newSupplierId,
       requester_name: formData.contact_person || "",
       concerns,
@@ -142,7 +164,11 @@ export default function OpenRequests() {
   };
 
   const columns = [
-    { title: "Verification ID", dataIndex: "verification_id", key: "verification_id" },
+    {
+      title: "Verification ID",
+      dataIndex: "verification_id",
+      key: "verification_id",
+    },
     { title: "Supplier ID", dataIndex: "supplier_id", key: "supplier_id" },
     { title: "Requester", dataIndex: "requester_name", key: "requester_name" },
     { title: "Concerns", dataIndex: "concerns", key: "concerns" },
@@ -151,11 +177,21 @@ export default function OpenRequests() {
       dataIndex: "status",
       key: "status",
       render: (status: string) => {
-        const color = status === "Approved" ? "green" : status === "Rejected" ? "red" : "gold";
+        const color =
+          status === "Approved"
+            ? "green"
+            : status === "Rejected"
+            ? "red"
+            : "gold";
         return <span style={{ color }}>{status}</span>;
       },
     },
-    { title: "Created At", dataIndex: "created_at", key: "created_at", render: (d: string) => dayjs(d).format("YYYY-MM-DD") },
+    {
+      title: "Created At",
+      dataIndex: "created_at",
+      key: "created_at",
+      render: (d: string) => dayjs(d).format("YYYY-MM-DD"),
+    },
     {
       title: "Action",
       key: "action",
@@ -173,14 +209,26 @@ export default function OpenRequests() {
 
   return (
     <div className="p-6 min-h-screen">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16}}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 16,
+        }}
+      >
         <h1 className="text-2xl font-semibold">Open Verification Requests</h1>
         <Button
           type="primary"
-          style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" , marginTop: 30 }}
+          style={{
+            backgroundColor: "#0F3952",
+            borderColor: "#0F3952",
+            color: "#fff",
+            marginTop: 30,
+          }}
           onClick={() => setDrawerVisible(true)}
         >
-         Verification Request
+          Verification Request
         </Button>
       </div>
 
@@ -214,7 +262,9 @@ export default function OpenRequests() {
             <Input
               placeholder="Contact Person"
               value={formData.contact_person}
-              onChange={(e) => handleInputChange("contact_person", e.target.value)}
+              onChange={(e) =>
+                handleInputChange("contact_person", e.target.value)
+              }
             />
           </Form.Item>
 
@@ -246,7 +296,9 @@ export default function OpenRequests() {
             <Input
               placeholder="City"
               value={formData.location_city}
-              onChange={(e) => handleInputChange("location_city", e.target.value)}
+              onChange={(e) =>
+                handleInputChange("location_city", e.target.value)
+              }
             />
           </Form.Item>
 
@@ -254,7 +306,9 @@ export default function OpenRequests() {
             <Input
               placeholder="Province"
               value={formData.location_province}
-              onChange={(e) => handleInputChange("location_province", e.target.value)}
+              onChange={(e) =>
+                handleInputChange("location_province", e.target.value)
+              }
             />
           </Form.Item>
 
@@ -283,7 +337,11 @@ export default function OpenRequests() {
             <div style={{ display: "flex", justifyContent: "flex-end" }}>
               <Button
                 type="primary"
-                style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }}
+                style={{
+                  backgroundColor: "#0F3952",
+                  borderColor: "#0F3952",
+                  color: "#fff",
+                }}
                 onClick={handleSubmitRequest}
               >
                 Submit
@@ -309,15 +367,35 @@ export default function OpenRequests() {
                 style={{ width: "100%", marginBottom: 16 }}
               />
             )}
-            <p><strong>Company Name:</strong> {selectedSupplier.name}</p>
-            <p><strong>Contact Person:</strong> {selectedSupplier.contact_person}</p>
-            <p><strong>Phone:</strong> {selectedSupplier.phone}</p>
-            <p><strong>Email:</strong> {selectedSupplier.email}</p>
-            <p><strong>Address:</strong> {selectedSupplier.address}</p>
-            <p><strong>City:</strong> {selectedSupplier.location_city}</p>
-            <p><strong>Province:</strong> {selectedSupplier.location_province}</p>
-            <p><strong>Verified:</strong> {selectedSupplier.verified ? "Yes" : "No"}</p>
-            <p><strong>Created At:</strong> {dayjs(selectedSupplier.created_at).format("YYYY-MM-DD")}</p>
+            <p>
+              <strong>Company Name:</strong> {selectedSupplier.name}
+            </p>
+            <p>
+              <strong>Contact Person:</strong> {selectedSupplier.contact_person}
+            </p>
+            <p>
+              <strong>Phone:</strong> {selectedSupplier.phone}
+            </p>
+            <p>
+              <strong>Email:</strong> {selectedSupplier.email}
+            </p>
+            <p>
+              <strong>Address:</strong> {selectedSupplier.address}
+            </p>
+            <p>
+              <strong>City:</strong> {selectedSupplier.location_city}
+            </p>
+            <p>
+              <strong>Province:</strong> {selectedSupplier.location_province}
+            </p>
+            <p>
+              <strong>Verified:</strong>{" "}
+              {selectedSupplier.verified ? "Yes" : "No"}
+            </p>
+            <p>
+              <strong>Created At:</strong>{" "}
+              {dayjs(selectedSupplier.created_at).format("YYYY-MM-DD")}
+            </p>
           </div>
         )}
       </Modal>

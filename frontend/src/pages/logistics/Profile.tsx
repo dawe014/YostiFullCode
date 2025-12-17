@@ -1,5 +1,5 @@
 // src/pages/logistics/Profile.tsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Button, Input, Upload, message, Form } from "antd";
 import { UploadOutlined, EditOutlined, SaveOutlined } from "@ant-design/icons";
 
@@ -34,14 +34,21 @@ export default function Profile() {
   };
 
   const handleSaveProfile = () => {
-    if (!formData.name || !formData.email || !formData.phone || !formData.company) {
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.phone ||
+      !formData.company
+    ) {
       message.error("Please fill in all required fields.");
       return;
     }
     setProfile({
       ...profile,
       ...formData,
-      profile_pic: profileFile ? URL.createObjectURL(profileFile) : profile.profile_pic,
+      profile_pic: profileFile
+        ? URL.createObjectURL(profileFile)
+        : profile.profile_pic,
     });
     setEditing(false);
     message.success("Profile updated successfully!");
@@ -76,10 +83,22 @@ export default function Profile() {
         }}
       >
         {/* Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 12,
+          }}
+        >
           <h1 style={{ fontSize: 20 }}>Profile</h1>
           {!editing ? (
-            <Button type="default" icon={<EditOutlined />} size="small" onClick={() => setEditing(true)}>
+            <Button
+              type="default"
+              icon={<EditOutlined />}
+              size="small"
+              onClick={() => setEditing(true)}
+            >
               Edit
             </Button>
           ) : (
@@ -88,7 +107,11 @@ export default function Profile() {
               icon={<SaveOutlined />}
               size="small"
               onClick={handleSaveProfile}
-              style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff" }}
+              style={{
+                backgroundColor: "#0F3952",
+                borderColor: "#0F3952",
+                color: "#fff",
+              }}
             >
               Save
             </Button>
@@ -98,9 +121,19 @@ export default function Profile() {
         {/* Profile Image */}
         <div style={{ textAlign: "center", marginBottom: 16 }}>
           <img
-            src={profileFile ? URL.createObjectURL(profileFile) : profile.profile_pic || "https://via.placeholder.com/120"}
+            src={
+              profileFile
+                ? URL.createObjectURL(profileFile)
+                : profile.profile_pic || "https://via.placeholder.com/120"
+            }
             alt="Profile"
-            style={{ width: 100, height: 100, borderRadius: "50%", objectFit: "cover", border: "2px solid #0F3952" }}
+            style={{
+              width: 100,
+              height: 100,
+              borderRadius: "50%",
+              objectFit: "cover",
+              border: "2px solid #0F3952",
+            }}
           />
           {editing && (
             <Upload
@@ -111,7 +144,12 @@ export default function Profile() {
               maxCount={1}
               accept="image/*"
             >
-              <Button icon={<UploadOutlined />} block size="small" style={{ marginTop: 6 }}>
+              <Button
+                icon={<UploadOutlined />}
+                block
+                size="small"
+                style={{ marginTop: 6 }}
+              >
                 Change Photo
               </Button>
             </Upload>
@@ -122,28 +160,76 @@ export default function Profile() {
         <Form layout="vertical" size="small">
           <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
             <Form.Item label="Full Name" style={{ flex: 1 }}>
-              {editing ? <Input value={formData.name} onChange={(e) => handleInputChange("name", e.target.value)} style={inputStyle} /> : <span>{profile.name}</span>}
+              {editing ? (
+                <Input
+                  value={formData.name}
+                  onChange={(e) => handleInputChange("name", e.target.value)}
+                  style={inputStyle}
+                />
+              ) : (
+                <span>{profile.name}</span>
+              )}
             </Form.Item>
             <Form.Item label="Company" style={{ flex: 1 }}>
-              {editing ? <Input value={formData.company} onChange={(e) => handleInputChange("company", e.target.value)} style={inputStyle} /> : <span>{profile.company}</span>}
+              {editing ? (
+                <Input
+                  value={formData.company}
+                  onChange={(e) => handleInputChange("company", e.target.value)}
+                  style={inputStyle}
+                />
+              ) : (
+                <span>{profile.company}</span>
+              )}
             </Form.Item>
           </div>
 
           <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
             <Form.Item label="Email" style={{ flex: 1 }}>
-              {editing ? <Input value={formData.email} onChange={(e) => handleInputChange("email", e.target.value)} style={inputStyle} /> : <span>{profile.email}</span>}
+              {editing ? (
+                <Input
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  style={inputStyle}
+                />
+              ) : (
+                <span>{profile.email}</span>
+              )}
             </Form.Item>
             <Form.Item label="Phone" style={{ flex: 1 }}>
-              {editing ? <Input value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} style={inputStyle} /> : <span>{profile.phone}</span>}
+              {editing ? (
+                <Input
+                  value={formData.phone}
+                  onChange={(e) => handleInputChange("phone", e.target.value)}
+                  style={inputStyle}
+                />
+              ) : (
+                <span>{profile.phone}</span>
+              )}
             </Form.Item>
           </div>
 
           <div style={{ display: "flex", gap: 8 }}>
             <Form.Item label="Address" style={{ flex: 1 }}>
-              {editing ? <Input value={formData.address} onChange={(e) => handleInputChange("address", e.target.value)} style={inputStyle} /> : <span>{profile.address}</span>}
+              {editing ? (
+                <Input
+                  value={formData.address}
+                  onChange={(e) => handleInputChange("address", e.target.value)}
+                  style={inputStyle}
+                />
+              ) : (
+                <span>{profile.address}</span>
+              )}
             </Form.Item>
             <Form.Item label="City" style={{ flex: 1 }}>
-              {editing ? <Input value={formData.city} onChange={(e) => handleInputChange("city", e.target.value)} style={inputStyle} /> : <span>{profile.city}</span>}
+              {editing ? (
+                <Input
+                  value={formData.city}
+                  onChange={(e) => handleInputChange("city", e.target.value)}
+                  style={inputStyle}
+                />
+              ) : (
+                <span>{profile.city}</span>
+              )}
             </Form.Item>
           </div>
         </Form>

@@ -1,7 +1,11 @@
 // src/pages/logistics/Dashboard.tsx
-import React from "react";
 import { Card, Row, Col, Button, List } from "antd";
-import { ClockCircleOutlined, CheckCircleOutlined, DropboxOutlined, ContainerOutlined } from "@ant-design/icons";
+import {
+  ClockCircleOutlined,
+  CheckCircleOutlined,
+  DropboxOutlined,
+  ContainerOutlined,
+} from "@ant-design/icons";
 
 const mockActivities = [
   "Shipment SHP-002 status updated to In Transit",
@@ -22,14 +26,28 @@ export default function Dashboard() {
   };
 
   const cardNumbers = {
-    totalShipments: { count: 128, icon: <DropboxOutlined style={{ fontSize: 22, color: "#0F3952" }} /> },
-    inTransit: { count: 42, icon: <ClockCircleOutlined style={{ fontSize: 22, color: "#0F3952" }} /> },
-    pendingDocs: { count: 8, icon: <ContainerOutlined style={{ fontSize: 22, color: "#0F3952" }} /> },
-    deliveriesDue: { count: 15, icon: <CheckCircleOutlined style={{ fontSize: 22, color: "#0F3952" }} /> },
+    totalShipments: {
+      count: 128,
+      icon: <DropboxOutlined style={{ fontSize: 22, color: "#0F3952" }} />,
+    },
+    inTransit: {
+      count: 42,
+      icon: <ClockCircleOutlined style={{ fontSize: 22, color: "#0F3952" }} />,
+    },
+    pendingDocs: {
+      count: 8,
+      icon: <ContainerOutlined style={{ fontSize: 22, color: "#0F3952" }} />,
+    },
+    deliveriesDue: {
+      count: 15,
+      icon: <CheckCircleOutlined style={{ fontSize: 22, color: "#0F3952" }} />,
+    },
   };
 
   return (
-    <div style={{ padding: 24, minHeight: "100vh", backgroundColor: "#f0f2f5" }}>
+    <div
+      style={{ padding: 24, minHeight: "100vh", backgroundColor: "#f0f2f5" }}
+    >
       <h1 style={{ marginBottom: 20 }}>Logistics Dashboard</h1>
 
       {/* Top Cards */}
@@ -39,7 +57,11 @@ export default function Dashboard() {
             <Card bordered={false} style={cardStyle}>
               <div>{data.icon}</div>
               <h2 style={{ margin: "4px 0", fontSize: 20 }}>{data.count}</h2>
-              <p style={{ textTransform: "capitalize", margin: 0, fontSize: 12 }}>{key.replace(/([A-Z])/g, " $1")}</p>
+              <p
+                style={{ textTransform: "capitalize", margin: 0, fontSize: 12 }}
+              >
+                {key.replace(/([A-Z])/g, " $1")}
+              </p>
             </Card>
           </Col>
         ))}
@@ -52,24 +74,40 @@ export default function Dashboard() {
             type="primary"
             icon={<ClockCircleOutlined />}
             block
-            style={{ backgroundColor: "#0F3952", borderColor: "#0F3952", color: "#fff", height: 36 }}
+            style={{
+              backgroundColor: "#0F3952",
+              borderColor: "#0F3952",
+              color: "#fff",
+              height: 36,
+            }}
           >
             Update Status
           </Button>
         </Col>
         <Col span={6}>
-          <Button type="default" icon={<CheckCircleOutlined />} block style={{ height: 36 }}>
+          <Button
+            type="default"
+            icon={<CheckCircleOutlined />}
+            block
+            style={{ height: 36 }}
+          >
             Track Containers
           </Button>
         </Col>
       </Row>
 
       {/* Recent Activity */}
-      <Card title="Recent Activity" bordered={false} style={{ borderRadius: "12px", padding: "8px" }}>
+      <Card
+        title="Recent Activity"
+        bordered={false}
+        style={{ borderRadius: "12px", padding: "8px" }}
+      >
         <List
           size="small"
           dataSource={mockActivities}
-          renderItem={(item) => <List.Item style={{ padding: "4px 8px" }}>{item}</List.Item>}
+          renderItem={(item) => (
+            <List.Item style={{ padding: "4px 8px" }}>{item}</List.Item>
+          )}
         />
       </Card>
     </div>

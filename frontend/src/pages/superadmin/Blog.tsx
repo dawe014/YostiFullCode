@@ -1,6 +1,15 @@
 // src/pages/superAdmin/Blog.tsx
-import React, { useState } from "react";
-import { Table, Modal, Form, Input, Button, Select, Space, message } from "antd";
+import { useState } from "react";
+import {
+  Table,
+  Modal,
+  Form,
+  Input,
+  Button,
+  Select,
+  Space,
+  message,
+} from "antd";
 import { PlusOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
 
 const { Option } = Select;
@@ -19,7 +28,8 @@ export default function AllBlog() {
       id: "B001",
       title: "Yosti Expands to Yiwu",
       category: "Business",
-      content: "We successfully helped Ethiopian buyers source high-quality machinery...",
+      content:
+        "We successfully helped Ethiopian buyers source high-quality machinery...",
       authorId: "ADM001",
     },
   ]);
@@ -41,21 +51,26 @@ export default function AllBlog() {
   };
 
   const savePost = () => {
-    form.validateFields().then(values => {
-      if (selected) {
-        setPosts(prev => prev.map(p => (p.id === selected.id ? { ...p, ...values } : p)));
-        message.success("Blog updated successfully");
-      } else {
-        const newEntry: BlogPost = {
-          id: `B${String(posts.length + 1).padStart(3, "0")}`,
-          ...values,
-        };
-        setPosts(prev => [newEntry, ...prev]);
-        message.success("New blog added");
-      }
-      setModalOpen(false);
-      form.resetFields();
-    }).catch(() => {});
+    form
+      .validateFields()
+      .then((values) => {
+        if (selected) {
+          setPosts((prev) =>
+            prev.map((p) => (p.id === selected.id ? { ...p, ...values } : p))
+          );
+          message.success("Blog updated successfully");
+        } else {
+          const newEntry: BlogPost = {
+            id: `B${String(posts.length + 1).padStart(3, "0")}`,
+            ...values,
+          };
+          setPosts((prev) => [newEntry, ...prev]);
+          message.success("New blog added");
+        }
+        setModalOpen(false);
+        form.resetFields();
+      })
+      .catch(() => {});
   };
 
   const deletePost = (record: BlogPost) => {
@@ -65,7 +80,7 @@ export default function AllBlog() {
       okText: "Delete",
       okType: "danger",
       onOk: () => {
-        setPosts(prev => prev.filter(p => p.id !== record.id));
+        setPosts((prev) => prev.filter((p) => p.id !== record.id));
         message.success("Blog deleted");
       },
     });
@@ -74,15 +89,22 @@ export default function AllBlog() {
   const columns = [
     { title: "Title", dataIndex: "title", key: "title" },
     { title: "Category", dataIndex: "category", key: "category" },
-    { 
-      title: "Content", 
-      dataIndex: "content", 
-      key: "content", 
+    {
+      title: "Content",
+      dataIndex: "content",
+      key: "content",
       render: (text: string) => (
-        <div style={{ maxWidth: 300, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div
+          style={{
+            maxWidth: 300,
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
           {text}
         </div>
-      )
+      ),
     },
     { title: "Author ID", dataIndex: "authorId", key: "authorId" },
     {
@@ -90,18 +112,51 @@ export default function AllBlog() {
       key: "actions",
       render: (_: any, record: BlogPost) => (
         <Space>
-          <Button icon={<EditOutlined />} style={{ color: "#0F3952" }} onClick={() => editPost(record)}>Edit</Button>
-          <Button icon={<DeleteOutlined />} danger onClick={() => deletePost(record)}>Delete</Button>
+          <Button
+            icon={<EditOutlined />}
+            style={{ color: "#0F3952" }}
+            onClick={() => editPost(record)}
+          >
+            Edit
+          </Button>
+          <Button
+            icon={<DeleteOutlined />}
+            danger
+            onClick={() => deletePost(record)}
+          >
+            Delete
+          </Button>
         </Space>
-      )
+      ),
     },
   ];
 
   return (
     <div style={{ padding: 24, minHeight: "100vh" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap" }}>
-        <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F3952", marginBottom: 16 }}>Manage Blog & News</h2>
-        <Button type="primary" icon={<PlusOutlined />} onClick={openAddModal} style={{ background: "#0F3952", marginBottom: 16 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          marginBottom: 16,
+          flexWrap: "wrap",
+        }}
+      >
+        <h2
+          style={{
+            fontSize: 22,
+            fontWeight: 700,
+            color: "#0F3952",
+            marginBottom: 16,
+          }}
+        >
+          Manage Blog & News
+        </h2>
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={openAddModal}
+          style={{ background: "#0F3952", marginBottom: 16 }}
+        >
           Add Blog
         </Button>
       </div>
@@ -122,12 +177,22 @@ export default function AllBlog() {
         onOk={savePost}
         okText="Save"
       >
-        <Form layout="vertical" form={form} initialValues={selected || { title: "", category: "", content: "", authorId: "" }}>
+        <Form
+          layout="vertical"
+          form={form}
+          initialValues={
+            selected || { title: "", category: "", content: "", authorId: "" }
+          }
+        >
           <Form.Item name="title" label="Title" rules={[{ required: true }]}>
             <Input placeholder="Enter blog title" />
           </Form.Item>
 
-          <Form.Item name="category" label="Category" rules={[{ required: true }]}>
+          <Form.Item
+            name="category"
+            label="Category"
+            rules={[{ required: true }]}
+          >
             <Select placeholder="Select category">
               <Option value="Business">Business</Option>
               <Option value="News">News</Option>
@@ -136,11 +201,19 @@ export default function AllBlog() {
             </Select>
           </Form.Item>
 
-          <Form.Item name="content" label="Content" rules={[{ required: true }]}>
+          <Form.Item
+            name="content"
+            label="Content"
+            rules={[{ required: true }]}
+          >
             <Input.TextArea rows={4} placeholder="Enter blog content" />
           </Form.Item>
 
-          <Form.Item name="authorId" label="Author ID" rules={[{ required: true }]}>
+          <Form.Item
+            name="authorId"
+            label="Author ID"
+            rules={[{ required: true }]}
+          >
             <Input placeholder="Enter author ID" />
           </Form.Item>
         </Form>

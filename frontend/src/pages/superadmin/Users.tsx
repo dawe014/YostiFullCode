@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   Table,
   Button,
@@ -168,7 +168,11 @@ export default function AllUsers() {
       title: "Actions",
       render: (_: any, record: UserType) => (
         <Space>
-          <Button icon={<EyeOutlined />} type="link" onClick={() => handleView(record)}>
+          <Button
+            icon={<EyeOutlined />}
+            type="link"
+            onClick={() => handleView(record)}
+          >
             View
           </Button>
 
@@ -208,7 +212,13 @@ export default function AllUsers() {
   return (
     <div style={{ padding: 20 }}>
       {/* TOP ACTION BUTTON */}
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 20 }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          marginBottom: 20,
+        }}
+      >
         <Button
           icon={<PlusOutlined />}
           style={{
@@ -243,12 +253,24 @@ export default function AllUsers() {
       >
         {selectedUser && (
           <div>
-            <p><b>Name:</b> {selectedUser.fullName}</p>
-            <p><b>Email:</b> {selectedUser.email}</p>
-            <p><b>Phone:</b> {selectedUser.phone}</p>
-            <p><b>Country:</b> {selectedUser.country}</p>
-            <p><b>Company:</b> {selectedUser.company || "—"}</p>
-            <p><b>Role:</b> {selectedUser.role}</p>
+            <p>
+              <b>Name:</b> {selectedUser.fullName}
+            </p>
+            <p>
+              <b>Email:</b> {selectedUser.email}
+            </p>
+            <p>
+              <b>Phone:</b> {selectedUser.phone}
+            </p>
+            <p>
+              <b>Country:</b> {selectedUser.country}
+            </p>
+            <p>
+              <b>Company:</b> {selectedUser.company || "—"}
+            </p>
+            <p>
+              <b>Role:</b> {selectedUser.role}
+            </p>
           </div>
         )}
       </Modal>
@@ -265,11 +287,7 @@ export default function AllUsers() {
         centered
       >
         <Form layout="vertical" form={assignForm}>
-          <Form.Item
-            name="role"
-            label="Role"
-            rules={[{ required: true }]}
-          >
+          <Form.Item name="role" label="Role" rules={[{ required: true }]}>
             <Select placeholder="Select a role">
               <Option value="Individual">Individual</Option>
               <Option value="Buyer">Buyer</Option>
@@ -316,19 +334,11 @@ export default function AllUsers() {
             </Select>
           </Form.Item>
 
-          <Form.Item
-            label="Phone"
-            name="phone"
-            rules={[{ required: true }]}
-          >
+          <Form.Item label="Phone" name="phone" rules={[{ required: true }]}>
             <Input />
           </Form.Item>
 
-          <Form.Item
-            label="Email"
-            name="email"
-            rules={[{ required: true }]}
-          >
+          <Form.Item label="Email" name="email" rules={[{ required: true }]}>
             <Input />
           </Form.Item>
 
@@ -379,7 +389,11 @@ export default function AllUsers() {
         onClose={() => setEditDrawer(false)}
       >
         <Form layout="vertical" form={editForm}>
-          <Form.Item name="fullName" label="Full Name" rules={[{ required: true }]}>
+          <Form.Item
+            name="fullName"
+            label="Full Name"
+            rules={[{ required: true }]}
+          >
             <Input />
           </Form.Item>
 
@@ -387,7 +401,11 @@ export default function AllUsers() {
             <Input />
           </Form.Item>
 
-          <Form.Item name="country" label="Country" rules={[{ required: true }]}>
+          <Form.Item
+            name="country"
+            label="Country"
+            rules={[{ required: true }]}
+          >
             <Select>
               <Option value="Ethiopia">Ethiopia</Option>
               <Option value="Kenya">Kenya</Option>
@@ -403,7 +421,11 @@ export default function AllUsers() {
             <Input />
           </Form.Item>
 
-          <Form.Item name="role" label="Account Type" rules={[{ required: true }]}>
+          <Form.Item
+            name="role"
+            label="Account Type"
+            rules={[{ required: true }]}
+          >
             <Select>
               <Option value="Individual">Individual</Option>
               <Option value="Buyer">Buyer</Option>
