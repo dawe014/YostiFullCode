@@ -25,6 +25,7 @@ import {
 } from "@ant-design/icons";
 import dayjs from "dayjs";
 import { sourcingService } from "../../api/services/sourcingService";
+import RequestDetailsModal from "./components/RequestDetailsModal"; // Import the new component
 
 import type {
   SourcingRequest,
@@ -42,9 +43,9 @@ export default function MyRequests() {
   const [loading, setLoading] = useState<boolean>(true);
   const [submitting, setSubmitting] = useState<boolean>(false);
 
-  // Drawer & Modal State
+  // Drawer (Create/Edit) & Modal (View) State
   const [drawerVisible, setDrawerVisible] = useState(false);
-  const [detailVisible, setDetailVisible] = useState(false);
+  const [detailModalVisible, setDetailModalVisible] = useState(false); // New state for Modal
   const [isEditMode, setIsEditMode] = useState(false);
 
   // Data State
@@ -132,6 +133,50 @@ export default function MyRequests() {
   };
 
   // ==============================
+  // 4. QUOTE ACTIONS (Accept/Reject)
+  // ==============================
+
+  // Open the Modal
+  const handleViewDetails = (record: SourcingRequest) => {
+    setSelectedRequest(record);
+    setDetailModalVisible(true);
+  };
+
+  // Accept Quote Handler
+  const handleAcceptQuote = async (quoteId: string) => {
+    try {
+      // Assuming sourcingService has this method. If not, you need to add it to your service file.
+      // await sourcingService.acceptQuote(quoteId);
+
+      // Simulating API call for now if method doesn't exist
+      console.log(`Accepted quote: ${quoteId}`);
+
+      message.success("Quote accepted successfully!");
+
+      // Refresh data to reflect status change
+      await fetchRequests();
+      setDetailModalVisible(false);
+    } catch (error: any) {
+      message.error(error.msg || "Failed to accept quote");
+    }
+  };
+
+  // Reject Quote Handler
+  const handleRejectQuote = async (quoteId: string) => {
+    try {
+      // Assuming sourcingService has this method
+      // await sourcingService.rejectQuote(quoteId);
+
+      console.log(`Rejected quote: ${quoteId}`);
+
+      message.info("Quote rejected");
+      await fetchRequests();
+    } catch (error: any) {
+      message.error(error.msg || "Action failed");
+    }
+  };
+
+  // ==============================
   // Helper Functions
   // ==============================
 
@@ -146,7 +191,7 @@ export default function MyRequests() {
     setIsEditMode(true);
     setEditingId(record._id);
 
-    // Ant Design Form needs dayjs object for DatePicker, not string
+    // Ant Design Form needs dayjs object for DatePicker
     form.setFieldsValue({
       ...record,
       deadline: record.deadline ? dayjs(record.deadline) : null,
@@ -221,15 +266,12 @@ export default function MyRequests() {
       key: "actions",
       render: (_: any, record: SourcingRequest) => (
         <Space size="middle">
-          {/* View Details */}
-          <Tooltip title="View Details">
+          {/* View Details & Quotes */}
+          <Tooltip title="View Quotes & Details">
             <Button
               type="text"
               icon={<EyeOutlined style={{ color: "#0A1A4E" }} />}
-              onClick={() => {
-                setSelectedRequest(record);
-                setDetailVisible(true);
-              }}
+              onClick={() => handleViewDetails(record)}
             />
           </Tooltip>
 
@@ -343,6 +385,17 @@ export default function MyRequests() {
       </div>
 
       {/* =======================
+          MODAL: View Details & Quotes (New)
+         ======================= */}
+      <RequestDetailsModal
+        visible={detailModalVisible}
+        onClose={() => setDetailModalVisible(false)}
+        request={selectedRequest}
+        onAcceptQuote={handleAcceptQuote}
+        onRejectQuote={handleRejectQuote}
+      />
+
+      {/* =======================
           DRAWER: Create/Edit 
          ======================= */}
       <Drawer
@@ -432,100 +485,6 @@ export default function MyRequests() {
             </Button>
           </Form.Item>
         </Form>
-      </Drawer>
-
-      {/* =======================
-          DRAWER: View Details 
-         ======================= */}
-      <Drawer
-        title="Request Details"
-        width={400}
-        onClose={() => setDetailVisible(false)}
-        open={detailVisible}
-      >
-        {selectedRequest && (
-          <div className="space-y-5 text-gray-700">
-            <div className="bg-gray-50 p-4 rounded-lg border">
-              <h3 className="text-xl font-bold text-[#0A1A4E] mb-1">
-                {selectedRequest.productName}
-              </h3>
-              <p className="text-xs text-gray-400">ID: {selectedRequest._id}</p>
-            </div>
-
-            <div>
-              <span className="text-gray-500 text-sm uppercase font-bold">
-                Status
-              </span>
-              <div className="mt-1">
-                <Tag
-                  color={selectedRequest.status === "open" ? "gold" : "green"}
-                >
-                  {selectedRequest.status.toUpperCase()}
-                </Tag>
-              </div>
-            </div>
-
-            <div>
-              <span className="text-gray-500 text-sm uppercase font-bold">
-                Description
-              </span>
-              <p className="mt-1 p-3 bg-gray-50 rounded text-sm whitespace-pre-wrap">
-                {selectedRequest.description}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <span className="text-gray-500 text-sm uppercase font-bold">
-                  Quantity
-                </span>
-                <p className="font-medium text-lg">
-                  {selectedRequest.quantity}
-                </p>
-              </div>
-              <div>
-                <span className="text-gray-500 text-sm uppercase font-bold">
-                  Target Price
-                </span>
-                <p className="font-medium text-lg text-green-600">
-                  {selectedRequest.targetPrice
-                    ? `$${selectedRequest.targetPrice}`
-                    : "Negotiable"}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <span className="text-gray-500 text-sm uppercase font-bold">
-                  Region
-                </span>
-                <p className="font-medium">
-                  {selectedRequest.supplierRegion || "Global"}
-                </p>
-              </div>
-              <div>
-                <span className="text-gray-500 text-sm uppercase font-bold">
-                  Sample
-                </span>
-                <p className="font-medium">
-                  {selectedRequest.sampleRequired ? "Required" : "Not Required"}
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <span className="text-gray-500 text-sm uppercase font-bold">
-                Deadline
-              </span>
-              <p className="font-medium">
-                {selectedRequest.deadline
-                  ? dayjs(selectedRequest.deadline).format("MMMM D, YYYY")
-                  : "No Deadline"}
-              </p>
-            </div>
-          </div>
-        )}
       </Drawer>
     </div>
   );

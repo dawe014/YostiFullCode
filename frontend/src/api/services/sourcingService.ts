@@ -116,6 +116,7 @@ export const sourcingService = {
     const response = await api.get<SourcingResponse<SourcingRequest[]>>(
       "/sourcing/myrequests"
     );
+    console.log("Fetched my requests:", response.data);
     return response.data;
   },
 
